@@ -1,0 +1,85 @@
+{
+	"schema_version": "3.0",
+	"source_id": "{{source}}",
+	"evidence": [
+		{
+			"id": "ev_1",
+			"quote": "The Curation team owns and builds the new Deal Service.",
+			"timestamp": "00:03:10",
+			"url": "https://meet.example.com/t/deal-review-2?t=190"
+		},
+		{
+			"id": "ev_2",
+			"quote": "The domain list will be kept inside the RTB core for the first step.",
+			"timestamp": "00:09:02",
+			"url": "https://meet.example.com/t/deal-review-2?t=542"
+		},
+		{
+			"id": "ev_3",
+			"quote": "Core deal data updates must stay inside one transaction.",
+			"timestamp": "00:12:31",
+			"url": "https://meet.example.com/t/deal-review-2?t=751"
+		},
+		{
+			"id": "ev_4",
+			"quote": "The migration will be incremental, one endpoint family at a time.",
+			"timestamp": "00:19:40",
+			"url": "https://meet.example.com/t/deal-review-2?t=1180"
+		},
+		{
+			"id": "ev_5",
+			"quote": "The existing web API end-to-end tests are kept as a safety belt during the migration.",
+			"timestamp": "00:26:44",
+			"url": "https://meet.example.com/t/deal-review-2?t=1604"
+		},
+		{
+			"id": "ev_6",
+			"quote": "The current estimate for the extraction is two quarters. This is a preliminary estimate, not a commitment.",
+			"timestamp": "00:38:20",
+			"url": "https://meet.example.com/t/deal-review-2?t=2300"
+		},
+		{
+			"id": "ev_7",
+			"quote": "Synthetic sample capture for Vestige. Not a real meeting.",
+			"timestamp": null,
+			"url": null
+		}
+	],
+	"units": [
+		{
+			"id": "k0",
+			"description": "Note that the capture is a synthetic sample",
+			"evidence_ids": ["ev_7"]
+		},
+		{
+			"id": "k1",
+			"description": "Curation owns the Deal Service",
+			"evidence_ids": ["ev_1"]
+		},
+		{
+			"id": "k2",
+			"description": "Domain list stays in RTB core initially",
+			"evidence_ids": ["ev_2"]
+		},
+		{
+			"id": "k3",
+			"description": "Core deal updates are transactional",
+			"evidence_ids": ["ev_3"]
+		},
+		{
+			"id": "k4",
+			"description": "Incremental migration",
+			"evidence_ids": ["ev_4"]
+		},
+		{
+			"id": "k5",
+			"description": "Keep the web API end-to-end tests",
+			"evidence_ids": ["ev_5"]
+		},
+		{
+			"id": "k6",
+			"description": "Preliminary extraction estimate",
+			"evidence_ids": ["ev_6"]
+		}
+	]
+}

@@ -1,17 +1,20 @@
-//! Level 4: one card in focus, with its places, evidence and links
-//! (spec 5.4). History is a separate read, made only when it is opened.
+//! Level 4: one card in focus, with its places, the evidence its claims cite,
+//! its links and its visuals (spec 5.4). History is a separate read, made
+//! only when it is opened.
 
 use rusqlite::{params, Connection, OptionalExtension};
 use serde::Serialize;
 
+use super::visual::{self, VisualView};
 use super::{
     read_card, read_place, CardSummary, Place, CARD_COLUMNS, CARD_COLUMN_COUNT, CURRENT_VERSION, PLACE_COLUMNS,
     PRIMARY_PLACE,
 };
 use crate::db::all;
-use crate::domain::{CardType, EpistemicStatus, LifecycleStatus, RelationKind};
+use crate::domain::{CardType, EpistemicStatus, LifecycleStatus, RelationKind, VisualScope};
 use crate::error::AppResult;
-use crate::repo::found;
+use crate::repo::evidence::NewEvidence;
+use crate::repo::{found, json_column};
 
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -21,8 +24,10 @@ pub struct CardDetail {
     pub home: Place,
     /// Secondary places that show this same card.
     pub also_in: Vec<Place>,
+    /// The excerpts of the current revision; claims cite them by id.
     pub evidence: Vec<EvidenceView>,
     pub related: Vec<RelatedCard>,
+    pub visuals: Vec<VisualView>,
 }
 
 #[derive(Debug, Serialize)]
@@ -35,7 +40,6 @@ pub struct EvidenceView {
     pub excerpt: String,
     pub locator_url: Option<String>,
     pub timestamp_label: Option<String>,
-    pub supports: Option<String>,
 }
 
 #[derive(Debug, Serialize)]
@@ -51,6 +55,8 @@ pub struct RelatedCard {
     pub outgoing: bool,
     pub inferred: bool,
     pub rationale: Option<String>,
+    /// The excerpts that state the link, when the source states it.
+    pub excerpts: Vec<String>,
     pub home: Place,
 }
 
@@ -90,14 +96,21 @@ pub fn get(conn: &Connection, id: &str) -> AppResult<CardDetail> {
         params![id],
         |row| read_place(row, 0),
     )?;
-    Ok(CardDetail { evidence: evidence(conn, id)?, related: related(conn, id)?, card, home, also_in })
+    Ok(CardDetail {
+        evidence: evidence(conn, id)?,
+        related: related(conn, id)?,
+        visuals: visual::for_owner(conn, VisualScope::Card, id)?,
+        card,
+        home,
+        also_in,
+    })
 }
 
 fn evidence(conn: &Connection, card_id: &str) -> AppResult<Vec<EvidenceView>> {
     all(
         conn,
         "SELECT e.id, e.source_id, s.title, COALESCE(s.event_date, substr(s.captured_at, 1, 10)) AS day,
-                e.excerpt, e.locator_url, e.timestamp_label, e.supports
+                e.excerpt, e.locator_url, e.timestamp_label
          FROM evidence e JOIN sources s ON s.id = e.source_id
          WHERE e.version_id = (SELECT current_version_id FROM cards WHERE id = ?1)
          ORDER BY day, s.captured_at, e.start_offset",
@@ -111,7 +124,6 @@ fn evidence(conn: &Connection, card_id: &str) -> AppResult<Vec<EvidenceView>> {
                 excerpt: row.get(4)?,
                 locator_url: row.get(5)?,
                 timestamp_label: row.get(6)?,
-                supports: row.get(7)?,
             })
         },
     )
@@ -121,7 +133,8 @@ fn related(conn: &Connection, card_id: &str) -> AppResult<Vec<RelatedCard>> {
     // Both directions share one projection: the other card and its place.
     let side = |other: &str, this: &str, outgoing: u8| {
         format!(
-            "SELECT r.kind, r.inferred, r.rationale, {outgoing}, c.id, c.type, v.title, v.epistemic_status, {PLACE_COLUMNS}
+            "SELECT r.kind, r.inferred, r.rationale, {outgoing}, c.id, c.type, v.title, v.epistemic_status,
+                    r.evidence_json, {PLACE_COLUMNS}
              FROM relations r JOIN cards c ON c.id = r.{other} {CURRENT_VERSION} {PRIMARY_PLACE}
              WHERE r.{this} = ?1"
         )
@@ -137,7 +150,8 @@ fn related(conn: &Connection, card_id: &str) -> AppResult<Vec<RelatedCard>> {
             card_type: row.get(5)?,
             title: row.get(6)?,
             epistemic_status: row.get(7)?,
-            home: read_place(row, 8)?,
+            excerpts: json_column::<Vec<NewEvidence>>(row, 8)?.into_iter().map(|e| e.excerpt).collect(),
+            home: read_place(row, 9)?,
         })
     })
     .map(|mut cards| {

@@ -1,0 +1,114 @@
+{
+	"schema_version": "3.0",
+	"source_id": "{{source}}",
+	"operations": [
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_owner",
+			"primary_zone_id": "{{zone:Deal Service/Team ownership}}",
+			"content": {
+				"card_type": "decision",
+				"title": "Curation owns the Deal Service",
+				"summary": "The Curation team owns and builds the new Deal Service.",
+				"rationale": null,
+				"epistemic_status": "agreed",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "The Curation team owns and builds the new Deal Service.",
+						"epistemic_status": "agreed",
+						"evidence_ids": ["ev_1"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "add_evidence",
+			"card_id": "{{card:Domain list stays in RTB core initially}}",
+			"claim_index": 0,
+			"expected_revision": "{{rev:Domain list stays in RTB core initially}}",
+			"evidence_ids": ["ev_2"]
+		},
+		{
+			"type": "add_evidence",
+			"card_id": "{{card:Core deal updates are transactional}}",
+			"claim_index": 0,
+			"expected_revision": "{{rev:Core deal updates are transactional}}",
+			"evidence_ids": ["ev_3"]
+		},
+		{
+			"type": "add_evidence",
+			"card_id": "{{card:Incremental migration}}",
+			"claim_index": 0,
+			"expected_revision": "{{rev:Incremental migration}}",
+			"evidence_ids": ["ev_4"]
+		},
+		{
+			"type": "add_evidence",
+			"card_id": "{{card:Keep the web API end-to-end tests}}",
+			"claim_index": 0,
+			"expected_revision": "{{rev:Keep the web API end-to-end tests}}",
+			"evidence_ids": ["ev_5"]
+		},
+		{
+			"type": "add_evidence",
+			"card_id": "{{card:Preliminary extraction estimate}}",
+			"claim_index": 0,
+			"expected_revision": "{{rev:Preliminary extraction estimate}}",
+			"evidence_ids": ["ev_6"]
+		}
+	],
+	"coverage": [
+		{
+			"knowledge_id": "k0",
+			"disposition": "ignored",
+			"target_ids": [],
+			"reason": "Describes the capture itself, not knowledge about the subject."
+		},
+		{
+			"knowledge_id": "k1",
+			"disposition": "already_known",
+			"target_ids": ["tmp_c_owner"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k2",
+			"disposition": "already_known",
+			"target_ids": ["{{card:Domain list stays in RTB core initially}}"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k3",
+			"disposition": "already_known",
+			"target_ids": ["{{card:Core deal updates are transactional}}"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k4",
+			"disposition": "already_known",
+			"target_ids": ["{{card:Incremental migration}}"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k5",
+			"disposition": "already_known",
+			"target_ids": ["{{card:Keep the web API end-to-end tests}}"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k6",
+			"disposition": "already_known",
+			"target_ids": ["{{card:Preliminary extraction estimate}}"],
+			"reason": null
+		}
+	],
+	"warnings": [
+		{
+			"kind": "potential_duplicate",
+			"message": "This review was captured before without transcript links: only the timestamps and links are new.",
+			"entity_ids": ["tmp_c_owner"]
+		}
+	]
+}

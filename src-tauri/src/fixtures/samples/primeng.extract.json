@@ -1,0 +1,207 @@
+{
+	"schema_version": "3.0",
+	"source_id": "{{source}}",
+	"evidence": [
+		{
+			"id": "ev_1",
+			"quote": "Input fields, dropdowns and buttons share a 33px height in the compact density.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_2",
+			"quote": "The button component exposes primary, secondary and text variants only.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_3",
+			"quote": "Custom components wrap PrimeNG components instead of forking them.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_4",
+			"quote": "Pendo guides do not load in production because the Content Security Policy blocks the Pendo script and API domains.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_5",
+			"quote": "The fix is to add the Pendo domains to the script-src and connect-src directives of the production CSP.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_6",
+			"quote": "Action: the platform team will update the production CSP.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_7",
+			"quote": "Hyperlinks: the design team favours blue hyperlinks for better recognition.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_8",
+			"quote": "Several developers prefer black hyperlinks with an underline to match the current product.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_9",
+			"quote": "Decisions: the final hyperlink color rule is postponed to the next design review.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_10",
+			"quote": "Spacing uses a 4px base grid.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_11",
+			"quote": "The migration to the new design system happens page by page, starting with the settings pages.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_12",
+			"quote": "Pages already migrated must not mix old and new components.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_13",
+			"quote": "A request needs a Figma design and a usage example before review.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_14",
+			"quote": "The design system team reviews requests every two weeks.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_15",
+			"quote": "Any team can propose a new component through a design system request.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_16",
+			"quote": "Code Connect maps Figma components to their code snippets.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_17",
+			"quote": "The Sandbox lets developers try components in isolation before using them.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_18",
+			"quote": "Open question: should the Sandbox be published for other departments?",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_19",
+			"quote": "Synthetic sample capture for Vestige. Not a real meeting.",
+			"timestamp": null,
+			"url": null
+		}
+	],
+	"units": [
+		{
+			"id": "k0",
+			"description": "Note that the capture is a synthetic sample",
+			"evidence_ids": ["ev_19"]
+		},
+		{
+			"id": "k1",
+			"description": "Compact control height",
+			"evidence_ids": ["ev_1"]
+		},
+		{
+			"id": "k2",
+			"description": "Three button variants",
+			"evidence_ids": ["ev_2"]
+		},
+		{
+			"id": "k3",
+			"description": "Wrap PrimeNG, never fork it",
+			"evidence_ids": ["ev_3"]
+		},
+		{
+			"id": "k4",
+			"description": "Pendo blocked by the production CSP",
+			"evidence_ids": ["ev_4"]
+		},
+		{
+			"id": "k5",
+			"description": "CSP fix: allow the Pendo domains",
+			"evidence_ids": ["ev_5"]
+		},
+		{
+			"id": "k6",
+			"description": "Update the production CSP",
+			"evidence_ids": ["ev_6"]
+		},
+		{
+			"id": "k7",
+			"description": "Final hyperlink color",
+			"evidence_ids": ["ev_7"]
+		},
+		{
+			"id": "k8",
+			"description": "4px spacing grid",
+			"evidence_ids": ["ev_10"]
+		},
+		{
+			"id": "k9",
+			"description": "Page-by-page migration",
+			"evidence_ids": ["ev_11"]
+		},
+		{
+			"id": "k10",
+			"description": "No mixed pages",
+			"evidence_ids": ["ev_12"]
+		},
+		{
+			"id": "k11",
+			"description": "What a request needs",
+			"evidence_ids": ["ev_13"]
+		},
+		{
+			"id": "k12",
+			"description": "Requests reviewed every two weeks",
+			"evidence_ids": ["ev_14"]
+		},
+		{
+			"id": "k13",
+			"description": "Proposing a new component",
+			"evidence_ids": ["ev_15"]
+		},
+		{
+			"id": "k14",
+			"description": "Code Connect",
+			"evidence_ids": ["ev_16"]
+		},
+		{
+			"id": "k15",
+			"description": "Sandbox",
+			"evidence_ids": ["ev_17"]
+		},
+		{
+			"id": "k16",
+			"description": "Publish the Sandbox to other departments?",
+			"evidence_ids": ["ev_18"]
+		}
+	]
+}

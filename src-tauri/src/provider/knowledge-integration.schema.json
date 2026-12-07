@@ -1,0 +1,1213 @@
+{
+  "steps": {
+    "extraction": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "enum": [
+            "3.0"
+          ]
+        },
+        "source_id": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "units": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unit"
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "source_id",
+        "evidence",
+        "units"
+      ],
+      "additionalProperties": false
+    },
+    "integration": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "enum": [
+            "3.0"
+          ]
+        },
+        "source_id": {
+          "type": "string"
+        },
+        "operations": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/create_subject"
+              },
+              {
+                "$ref": "#/$defs/create_zone"
+              },
+              {
+                "$ref": "#/$defs/create_card"
+              },
+              {
+                "$ref": "#/$defs/update_card"
+              },
+              {
+                "$ref": "#/$defs/add_evidence"
+              },
+              {
+                "$ref": "#/$defs/add_membership"
+              },
+              {
+                "$ref": "#/$defs/move_card"
+              },
+              {
+                "$ref": "#/$defs/add_relation"
+              },
+              {
+                "$ref": "#/$defs/add_subject_relation"
+              }
+            ]
+          }
+        },
+        "coverage": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/coverage"
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/warning"
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "source_id",
+        "operations",
+        "coverage",
+        "warnings"
+      ],
+      "additionalProperties": false
+    },
+    "visuals": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "enum": [
+            "3.0"
+          ]
+        },
+        "source_id": {
+          "type": "string"
+        },
+        "visuals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/visual_operation"
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/warning"
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "source_id",
+        "visuals",
+        "warnings"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "quote": {
+          "type": "string"
+        },
+        "timestamp": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "quote",
+        "timestamp",
+        "url"
+      ],
+      "additionalProperties": false
+    },
+    "unit": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "description",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "claim": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "epistemic_status": {
+          "type": "string",
+          "enum": [
+            "reported",
+            "agreed",
+            "proposed",
+            "unresolved",
+            "disputed"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "text",
+        "epistemic_status",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "action": {
+      "type": "object",
+      "properties": {
+        "assignees": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "due_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "due_date_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "unknown",
+            "open",
+            "done",
+            "cancelled"
+          ]
+        }
+      },
+      "required": [
+        "assignees",
+        "due_date",
+        "due_date_text",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "card_content": {
+      "type": "object",
+      "properties": {
+        "card_type": {
+          "type": "string",
+          "enum": [
+            "fact",
+            "decision",
+            "mechanism",
+            "question",
+            "action",
+            "risk",
+            "reference"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "rationale": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "epistemic_status": {
+          "type": "string",
+          "enum": [
+            "reported",
+            "agreed",
+            "proposed",
+            "unresolved",
+            "disputed"
+          ]
+        },
+        "lifecycle_status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "superseded",
+            "archived"
+          ]
+        },
+        "effective_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claim"
+          }
+        },
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/action"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "card_type",
+        "title",
+        "summary",
+        "rationale",
+        "epistemic_status",
+        "lifecycle_status",
+        "effective_date",
+        "claims",
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "node": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "knowledge_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "knowledge_refs"
+      ],
+      "additionalProperties": false
+    },
+    "edge": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "target": {
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "directed": {
+          "type": "boolean"
+        },
+        "inferred": {
+          "type": "boolean"
+        },
+        "knowledge_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "source",
+        "target",
+        "label",
+        "directed",
+        "inferred",
+        "knowledge_refs"
+      ],
+      "additionalProperties": false
+    },
+    "group": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "node_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "knowledge_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "node_ids",
+        "knowledge_refs"
+      ],
+      "additionalProperties": false
+    },
+    "datum": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "series": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "knowledge_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "label",
+        "series",
+        "value",
+        "unit",
+        "date",
+        "text",
+        "knowledge_refs"
+      ],
+      "additionalProperties": false
+    },
+    "visual": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "subject",
+            "zone",
+            "card"
+          ]
+        },
+        "owner_id": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "architecture",
+            "flow",
+            "hierarchy",
+            "state_machine",
+            "comparison",
+            "timeline",
+            "metric"
+          ]
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "current",
+            "target",
+            "planned",
+            "historical",
+            "unspecified"
+          ]
+        },
+        "conceptual": {
+          "type": "boolean"
+        },
+        "knowledge_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/node"
+          }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/edge"
+          }
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/group"
+          }
+        },
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/datum"
+          }
+        }
+      },
+      "required": [
+        "title",
+        "scope",
+        "owner_id",
+        "type",
+        "state",
+        "conceptual",
+        "knowledge_refs",
+        "nodes",
+        "edges",
+        "groups",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "create_subject": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "create_subject"
+          ]
+        },
+        "temp_id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "temp_id",
+        "title",
+        "description"
+      ],
+      "additionalProperties": false
+    },
+    "create_zone": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "create_zone"
+          ]
+        },
+        "temp_id": {
+          "type": "string"
+        },
+        "subject_id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "temp_id",
+        "subject_id",
+        "title",
+        "description"
+      ],
+      "additionalProperties": false
+    },
+    "create_card": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "create_card"
+          ]
+        },
+        "temp_id": {
+          "type": "string"
+        },
+        "primary_zone_id": {
+          "type": "string"
+        },
+        "content": {
+          "$ref": "#/$defs/card_content"
+        }
+      },
+      "required": [
+        "type",
+        "temp_id",
+        "primary_zone_id",
+        "content"
+      ],
+      "additionalProperties": false
+    },
+    "update_card": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "update_card"
+          ]
+        },
+        "card_id": {
+          "type": "string"
+        },
+        "expected_revision": {
+          "type": "integer"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "card_type": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "fact",
+                "decision",
+                "mechanism",
+                "question",
+                "action",
+                "risk",
+                "reference"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "summary": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rationale": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "epistemic_status": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "reported",
+                "agreed",
+                "proposed",
+                "unresolved",
+                "disputed"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "effective_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/action"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "add_claims": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claim"
+          }
+        },
+        "change_claims": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claim_change"
+          }
+        },
+        "remove_claims": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      },
+      "required": [
+        "type",
+        "card_id",
+        "expected_revision",
+        "reason",
+        "card_type",
+        "title",
+        "summary",
+        "rationale",
+        "epistemic_status",
+        "effective_date",
+        "action",
+        "add_claims",
+        "change_claims",
+        "remove_claims"
+      ],
+      "additionalProperties": false
+    },
+    "claim_change": {
+      "type": "object",
+      "properties": {
+        "claim_index": {
+          "type": "integer"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "epistemic_status": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "reported",
+                "agreed",
+                "proposed",
+                "unresolved",
+                "disputed"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "add_evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "claim_index",
+        "text",
+        "epistemic_status",
+        "add_evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "add_evidence": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "add_evidence"
+          ]
+        },
+        "card_id": {
+          "type": "string"
+        },
+        "claim_index": {
+          "type": "integer"
+        },
+        "expected_revision": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "type",
+        "card_id",
+        "claim_index",
+        "expected_revision",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "add_membership": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "add_membership"
+          ]
+        },
+        "card_id": {
+          "type": "string"
+        },
+        "zone_id": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "card_id",
+        "zone_id",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "move_card": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "move_card"
+          ]
+        },
+        "card_id": {
+          "type": "string"
+        },
+        "zone_id": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "card_id",
+        "zone_id",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "add_relation": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "add_relation"
+          ]
+        },
+        "from_card_id": {
+          "type": "string"
+        },
+        "to_card_id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "related_to",
+            "depends_on",
+            "explains",
+            "contradicts",
+            "supersedes",
+            "part_of",
+            "mitigates"
+          ]
+        },
+        "inferred": {
+          "type": "boolean"
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "type",
+        "from_card_id",
+        "to_card_id",
+        "kind",
+        "inferred",
+        "rationale",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "add_subject_relation": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "add_subject_relation"
+          ]
+        },
+        "from_subject_id": {
+          "type": "string"
+        },
+        "to_subject_id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "related_to",
+            "depends_on",
+            "explains",
+            "contradicts",
+            "supersedes",
+            "part_of",
+            "mitigates"
+          ]
+        },
+        "inferred": {
+          "type": "boolean"
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "type",
+        "from_subject_id",
+        "to_subject_id",
+        "kind",
+        "inferred",
+        "rationale",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "coverage": {
+      "type": "object",
+      "properties": {
+        "knowledge_id": {
+          "type": "string"
+        },
+        "disposition": {
+          "type": "string",
+          "enum": [
+            "created",
+            "integrated",
+            "already_known",
+            "ignored"
+          ]
+        },
+        "target_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "knowledge_id",
+        "disposition",
+        "target_ids",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "warning": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "potential_duplicate",
+            "insufficient_context",
+            "conflict",
+            "ambiguity"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "entity_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "message",
+        "entity_ids"
+      ],
+      "additionalProperties": false
+    },
+    "visual_operation": {
+      "type": "object",
+      "properties": {
+        "temp_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "visual_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "expected_revision": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "visual": {
+          "$ref": "#/$defs/visual"
+        }
+      },
+      "required": [
+        "temp_id",
+        "visual_id",
+        "expected_revision",
+        "reason",
+        "visual"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

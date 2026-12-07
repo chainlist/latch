@@ -38,12 +38,19 @@ pub fn insert(conn: &Connection, source: &NewSource<'_>) -> AppResult<String> {
     Ok(id)
 }
 
-/// The text and title the extraction provider needs. Read only when a run
-/// processes this source.
-pub fn text_and_title(conn: &Connection, id: &str) -> AppResult<(String, Option<String>)> {
+/// What the extraction provider is told about a source. Read only when a run
+/// processes it.
+pub struct SourceForRun {
+    pub raw_text: String,
+    pub title: Option<String>,
+    pub event_date: Option<String>,
+    pub url: Option<String>,
+}
+
+pub fn for_run(conn: &Connection, id: &str) -> AppResult<SourceForRun> {
     let row = conn
-        .query_row("SELECT raw_text, title FROM sources WHERE id = ?1", params![id], |row| {
-            Ok((row.get(0)?, row.get(1)?))
+        .query_row("SELECT raw_text, title, event_date, source_url FROM sources WHERE id = ?1", params![id], |row| {
+            Ok(SourceForRun { raw_text: row.get(0)?, title: row.get(1)?, event_date: row.get(2)?, url: row.get(3)? })
         })
         .optional()?;
     found(row, || format!("source {id}"))

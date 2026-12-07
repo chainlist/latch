@@ -1,18 +1,38 @@
 <script lang="ts">
+	import Cloud from '@lucide/svelte/icons/cloud';
+	import HardDrive from '@lucide/svelte/icons/hard-drive';
 	import RotateCw from '@lucide/svelte/icons/rotate-cw';
+	import Settings from '@lucide/svelte/icons/settings';
 	import Undo2 from '@lucide/svelte/icons/undo-2';
 	import { goto, refreshAll } from '$app/navigation';
 
 	import { BackendError } from '#lib/api/client.ts';
-	import { retryIntegration, submitCapture, undoIntegration } from '#lib/api/commands.ts';
-	import type { CaptureOutcome, RunView } from '#lib/api/types.ts';
-	import { changeSummary, formatDay } from '#lib/domain/format.ts';
+	import {
+		getProvider,
+		retryIntegration,
+		submitCapture,
+		undoIntegration
+	} from '#lib/api/commands.ts';
+	import { resource } from '#lib/api/resource.svelte.ts';
+	import type { CaptureOutcome, RunView, StepReport } from '#lib/api/types.ts';
+	import { changeSummary, coverageSummary, formatDay, usageSummary } from '#lib/domain/format.ts';
+	import { WARNING_KINDS } from '#lib/domain/labels.ts';
+	import { distinctModels, totalUsage, withStep } from '#lib/domain/run.ts';
 	import { mapHref, subjectHref } from '#lib/navigation/routes.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import Dialog from '#lib/ui/Dialog.svelte';
+	import Field from '#lib/ui/Field.svelte';
 	import Notice from '#lib/ui/Notice.svelte';
 
-	import { capture, closeCapture } from './capture.svelte.ts';
+	import { closeDialog, dialogs, openDialog } from './dialogs.svelte.ts';
+	import RunSteps from './RunSteps.svelte';
+
+	const open = $derived(dialogs.open === 'capture');
+	// Where the text goes, read each time the dialog opens (Settings may have changed).
+	const provider = resource(
+		() => (open ? 'provider' : null),
+		() => getProvider()
+	);
 
 	let text = $state('');
 	let title = $state('');
@@ -22,9 +42,15 @@
 	let failure = $state<string>();
 	let outcome = $state.raw<CaptureOutcome>();
 	let undone = $state(false);
+	/** The steps of the run in progress, as the backend reports them. */
+	let live = $state.raw<StepReport[]>([]);
 
 	const run = $derived(outcome?.run ?? null);
 	const subjectId = $derived(run?.summary.subjectIds[0]);
+	// Shown for a failed run too: the provider bills a call it answered.
+	const usage = $derived(usageSummary(totalUsage(run?.steps ?? [])));
+	const tracing = $derived(busy && live.length > 0);
+	const onStep = (step: StepReport) => (live = withStep(live, step));
 
 	function reset() {
 		text = title = eventDate = sourceUrl = '';
@@ -33,7 +59,7 @@
 	}
 
 	function close() {
-		closeCapture();
+		closeDialog();
 		reset();
 	}
 
@@ -48,24 +74,28 @@
 			failure = BackendError.from(cause).message;
 		} finally {
 			busy = false;
+			live = [];
 		}
 	}
 
 	const submit = (event: SubmitEvent) => {
 		event.preventDefault();
 		return act(async () => {
-			outcome = await submitCapture({
-				text,
-				title: title.trim() || undefined,
-				eventDate: eventDate || undefined,
-				sourceUrl: sourceUrl.trim() || undefined
-			});
+			outcome = await submitCapture(
+				{
+					text,
+					title: title.trim() || undefined,
+					eventDate: eventDate || undefined,
+					sourceUrl: sourceUrl.trim() || undefined
+				},
+				onStep
+			);
 		});
 	};
 
 	const retry = (failed: RunView) =>
 		act(async () => {
-			const next = await retryIntegration(failed.id);
+			const next = await retryIntegration(failed.id, onStep);
 			outcome = outcome && { ...outcome, run: next };
 		});
 
@@ -83,35 +113,54 @@
 	}
 </script>
 
-<Dialog open={capture.open} title="Capture" width="680px" onclose={close}>
+<Dialog {open} title="Capture" width="680px" onclose={close}>
 	{#if !outcome}
 		<form id="capture-form" onsubmit={submit}>
-			<label class="field">
-				<span class="visually-hidden">Text to capture</span>
+			<Field label="Text to capture" hideLabel>
 				<textarea
 					bind:value={text}
 					rows="12"
 					placeholder="Paste a meeting summary, a transcript or a note. Vestige keeps the text as it is and organizes it into the map."
 					required
 					disabled={busy}></textarea>
-			</label>
+			</Field>
 			<details>
 				<summary>Optional details</summary>
 				<div class="details">
-					<label class="field">
-						<span>Title</span>
+					<Field label="Title">
 						<input bind:value={title} maxlength="120" disabled={busy} />
-					</label>
-					<label class="field">
-						<span>Date</span>
+					</Field>
+					<Field label="Date">
 						<input type="date" bind:value={eventDate} disabled={busy} />
-					</label>
-					<label class="field wide">
-						<span>Source link</span>
+					</Field>
+					<Field label="Source link" wide>
 						<input type="url" bind:value={sourceUrl} placeholder="https://" disabled={busy} />
-					</label>
+					</Field>
 				</div>
 			</details>
+			{#if provider.data}
+				<p class="destination meta">
+					{#if provider.data.kind === 'openai'}
+						<Cloud size={14} aria-hidden="true" />
+						<span>
+							Sent to OpenAI ({distinctModels(provider.data.models).join(', ')}) to be organized.
+							{#if busy}This can take a minute for a long text.{/if}
+						</span>
+					{:else}
+						<HardDrive size={14} aria-hidden="true" />
+						<span>No provider is set up: the text is only saved on this computer.</span>
+					{/if}
+					<button
+						type="button"
+						class="change"
+						onclick={() => openDialog('settings')}
+						disabled={busy}
+					>
+						{provider.data.kind === 'openai' ? 'Change' : 'Set up'}
+					</button>
+				</p>
+			{/if}
+			{#if tracing}<RunSteps steps={live} />{/if}
 		</form>
 	{:else if outcome.duplicate}
 		<Notice>
@@ -122,16 +171,48 @@
 		</Notice>
 	{:else if undone}
 		<Notice>The integration was undone. The captured text is kept.</Notice>
+	{:else if tracing}
+		<RunSteps steps={live} />
 	{:else if run?.status === 'completed'}
+		{@const coverage = coverageSummary(run.coverage)}
 		<Notice tone="success">
 			<strong>Integrated.</strong>
 			{changeSummary(run.summary)}
+			{#if coverage}<span class="coverage">Knowledge in the text: {coverage}.</span>{/if}
+			{#if usage}<span class="usage">This capture used {usage}.</span>{/if}
 		</Notice>
+		{#if run.steps.length}<div class="trace"><RunSteps steps={run.steps} /></div>{/if}
+		{#if run.warnings.length}
+			<section class="report" aria-labelledby="warnings-title">
+				<h3 id="warnings-title">Worth a look</h3>
+				<ul>
+					{#each run.warnings as warning, i (i)}
+						<li><strong>{WARNING_KINDS[warning.kind]}.</strong> {warning.message}</li>
+					{/each}
+				</ul>
+			</section>
+		{/if}
+		{#if run.ignored.length}
+			<details class="report">
+				<summary>Left out on purpose ({run.ignored.length})</summary>
+				<ul>
+					{#each run.ignored as entry (entry.knowledgeId)}
+						<li>
+							<blockquote>{entry.quote}</blockquote>
+							{#if entry.reason}<p class="meta">{entry.reason}</p>{/if}
+						</li>
+					{/each}
+				</ul>
+			</details>
+		{/if}
 	{:else if run?.status === 'failed'}
 		<Notice tone="error">
 			<strong>The text is saved, but it could not be integrated.</strong>
-			<p class="reason">{run.error}</p>
+			<!-- The failed step shows the reason below; a run without steps shows it here. -->
+			{#if !run.steps.some((step) => step.error)}<p class="reason">{run.error}</p>{/if}
+			{#if usage}<p class="usage">The provider still billed this attempt: {usage}.</p>{/if}
 		</Notice>
+		{#if run.steps.length}<div class="trace"><RunSteps steps={run.steps} /></div>{/if}
 	{/if}
 
 	{#if failure}
@@ -146,6 +227,14 @@
 			</Button>
 		{:else}
 			{#if run?.status === 'failed'}
+				<Button
+					variant="ghost"
+					icon={Settings}
+					onclick={() => openDialog('settings')}
+					disabled={busy}
+				>
+					Settings
+				</Button>
 				<Button icon={RotateCw} onclick={() => retry(run)} {busy}>Retry</Button>
 			{/if}
 			{#if run?.status === 'completed' && !undone && !outcome.duplicate}
@@ -167,37 +256,6 @@
 		gap: var(--space-3);
 	}
 
-	.field {
-		display: grid;
-		gap: var(--space-1);
-		font-size: var(--text-sm);
-		font-weight: 560;
-		color: var(--ink-soft);
-	}
-
-	textarea,
-	input {
-		width: 100%;
-		padding: var(--space-2) var(--space-3);
-		border: 1px solid var(--line-strong);
-		border-radius: var(--radius);
-		background: var(--surface);
-		font-weight: 400;
-		color: var(--ink);
-	}
-
-	textarea {
-		resize: vertical;
-		min-height: 180px;
-		line-height: 1.5;
-	}
-
-	textarea:focus,
-	input:focus {
-		outline: 2px solid color-mix(in srgb, var(--focus) 40%, transparent);
-		border-color: var(--focus);
-	}
-
 	summary {
 		cursor: pointer;
 		font-size: var(--text-sm);
@@ -211,15 +269,74 @@
 		margin-top: var(--space-3);
 	}
 
-	.wide {
-		grid-column: 1 / -1;
+	.destination {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2);
+	}
+
+	.change {
+		margin-left: auto;
+		padding: 0;
+		border: none;
+		background: none;
+		color: var(--focus);
+		font-size: var(--text-xs);
+		font-weight: 560;
+	}
+
+	.change:hover:not(:disabled) {
+		text-decoration: underline;
+		text-underline-offset: 2px;
 	}
 
 	.reason {
 		margin-top: var(--space-1);
 	}
 
-	.failure {
+	.coverage,
+	.usage {
+		display: block;
+		margin-top: var(--space-1);
+	}
+
+	.usage {
+		font-size: var(--text-xs);
+		color: var(--ink-soft);
+	}
+
+	.report {
+		display: grid;
+		gap: var(--space-2);
+		margin-top: var(--space-3);
+		font-size: var(--text-sm);
+	}
+
+	.report h3 {
+		font-size: var(--text-sm);
+		font-weight: 600;
+	}
+
+	.report ul {
+		display: grid;
+		gap: var(--space-2);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	details.report ul {
+		margin-top: var(--space-2);
+	}
+
+	.report blockquote {
+		margin: 0;
+		padding-left: var(--space-3);
+		border-left: 3px solid var(--line-strong);
+	}
+
+	.failure,
+	.trace {
 		margin-top: var(--space-3);
 	}
 </style>

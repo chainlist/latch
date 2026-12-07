@@ -1,0 +1,598 @@
+{
+	"schema_version": "3.0",
+	"source_id": "{{source}}",
+	"operations": [
+		{
+			"type": "create_subject",
+			"temp_id": "tmp_s",
+			"title": "CPF Fullstack",
+			"description": "Expertise review and career framework for fullstack engineers"
+		},
+		{
+			"type": "create_zone",
+			"temp_id": "tmp_z_cal",
+			"subject_id": "tmp_s",
+			"title": "Calibration",
+			"description": ""
+		},
+		{
+			"type": "create_zone",
+			"temp_id": "tmp_z_fw",
+			"subject_id": "tmp_s",
+			"title": "Career framework",
+			"description": ""
+		},
+		{
+			"type": "create_zone",
+			"temp_id": "tmp_z_ass",
+			"subject_id": "tmp_s",
+			"title": "Engineer assessments",
+			"description": ""
+		},
+		{
+			"type": "create_zone",
+			"temp_id": "tmp_z_camp",
+			"subject_id": "tmp_s",
+			"title": "Review campaign",
+			"description": ""
+		},
+		{
+			"type": "create_zone",
+			"temp_id": "tmp_z_fin",
+			"subject_id": "tmp_s",
+			"title": "FinOps",
+			"description": ""
+		},
+		{
+			"type": "create_zone",
+			"temp_id": "tmp_z_tool",
+			"subject_id": "tmp_s",
+			"title": "Career-path tool",
+			"description": ""
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_cal",
+			"primary_zone_id": "tmp_z_cal",
+			"content": {
+				"card_type": "fact",
+				"title": "Why calibrate",
+				"summary": "Calibration compares assessments across teams so that a level means the same thing everywhere.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "Calibration compares assessments across teams so that the same level means the same thing everywhere.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_1"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_strict",
+			"primary_zone_id": "tmp_z_cal",
+			"content": {
+				"card_type": "decision",
+				"title": "Strict scoring",
+				"summary": "A criterion only counts when a concrete example backs it.",
+				"rationale": "Accepted because every team applied it the same way, so relative positions stay fair.",
+				"epistemic_status": "agreed",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "Scores were reviewed with strict scoring: a criterion only counts when there is a concrete example.",
+						"epistemic_status": "agreed",
+						"evidence_ids": ["ev_2"]
+					},
+					{
+						"text": "Strict scoring was accepted because every team applied it the same way, so relative positions stay fair.",
+						"epistemic_status": "agreed",
+						"evidence_ids": ["ev_3"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_max",
+			"primary_zone_id": "tmp_z_fw",
+			"content": {
+				"card_type": "fact",
+				"title": "Maximum possible expertise score",
+				"summary": "The expertise grid tops out at 215 points.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "The maximum possible expertise score is 215.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_4"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_highest",
+			"primary_zone_id": "tmp_z_cal",
+			"content": {
+				"card_type": "fact",
+				"title": "Highest observed score",
+				"summary": "Not shared in the session. 186 is one engineer's score: neither the highest observed nor the maximum possible.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "The highest score observed in the session was not shared; one engineer scored 186.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_5"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "add_membership",
+			"card_id": "tmp_c_max",
+			"zone_id": "tmp_z_cal",
+			"reason": "Also needed in Calibration."
+		},
+		{
+			"type": "add_relation",
+			"from_card_id": "tmp_c_highest",
+			"to_card_id": "tmp_c_max",
+			"kind": "related_to",
+			"inferred": true,
+			"rationale": "Observed scores are read against the maximum possible score.",
+			"evidence_ids": []
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_levels",
+			"primary_zone_id": "tmp_z_fw",
+			"content": {
+				"card_type": "fact",
+				"title": "Five levels with score thresholds",
+				"summary": "Five levels, from Junior to Principal, each reached at a score threshold.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "The framework has five levels, from Junior to Principal, each with a score threshold.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_6"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_freeze",
+			"primary_zone_id": "tmp_z_fw",
+			"content": {
+				"card_type": "decision",
+				"title": "Thresholds frozen during a campaign",
+				"summary": "Level thresholds are not changed while a review campaign runs.",
+				"rationale": null,
+				"epistemic_status": "agreed",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "Thresholds are not changed during a review campaign.",
+						"epistemic_status": "agreed",
+						"evidence_ids": ["ev_7"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_self",
+			"primary_zone_id": "tmp_z_ass",
+			"content": {
+				"card_type": "fact",
+				"title": "Self-assessment comes first",
+				"summary": "Each engineer completes a self-assessment before the manager's assessment.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "Each engineer completes a self-assessment first.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_8"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_submit",
+			"primary_zone_id": "tmp_z_ass",
+			"content": {
+				"card_type": "fact",
+				"title": "Managers submit final assessments",
+				"summary": "Managers submit the final assessments, through the career-path tool.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "Managers submit the final assessments through the career-path tool.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_9"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_examples",
+			"primary_zone_id": "tmp_z_ass",
+			"content": {
+				"card_type": "fact",
+				"title": "Assessments need examples",
+				"summary": "An assessment without examples goes back to the manager.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "An assessment without examples is sent back to the manager.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_10"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "add_relation",
+			"from_card_id": "tmp_c_examples",
+			"to_card_id": "tmp_c_strict",
+			"kind": "related_to",
+			"inferred": true,
+			"rationale": "Same evidence rule as strict scoring.",
+			"evidence_ids": []
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_close",
+			"primary_zone_id": "tmp_z_camp",
+			"content": {
+				"card_type": "fact",
+				"title": "Campaign closes December 12",
+				"summary": "The review campaign closes on December 12.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "The campaign closes on December 12.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_11"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_promo",
+			"primary_zone_id": "tmp_z_camp",
+			"content": {
+				"card_type": "decision",
+				"title": "Promotions after calibration",
+				"summary": "Promotion proposals are discussed only once calibration is complete.",
+				"rationale": null,
+				"epistemic_status": "agreed",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "Promotion proposals are discussed only after calibration is complete.",
+						"epistemic_status": "agreed",
+						"evidence_ids": ["ev_12"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_midyear",
+			"primary_zone_id": "tmp_z_camp",
+			"content": {
+				"card_type": "question",
+				"title": "Mid-year checkpoint next year?",
+				"summary": "Proposed for next year. No decision was taken.",
+				"rationale": null,
+				"epistemic_status": "proposed",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "Proposal: run a mid-year checkpoint next year. No decision was taken.",
+						"epistemic_status": "proposed",
+						"evidence_ids": ["ev_13"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_finops",
+			"primary_zone_id": "tmp_z_fin",
+			"content": {
+				"card_type": "fact",
+				"title": "FinOps skills in the expertise grid",
+				"summary": "FinOps skills are now part of the expertise grid for fullstack engineers.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "FinOps skills are now part of the expertise grid for fullstack engineers.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_14"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_cost",
+			"primary_zone_id": "tmp_z_fin",
+			"content": {
+				"card_type": "fact",
+				"title": "Cloud cost awareness needs evidence too",
+				"summary": "Cloud cost awareness is assessed with the same evidence rule as every other criterion.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "Cloud cost awareness is assessed with the same evidence rule as other criteria.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_15"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_flow",
+			"primary_zone_id": "tmp_z_tool",
+			"content": {
+				"card_type": "mechanism",
+				"title": "From self-assessment to calibrated score",
+				"summary": "How an expertise score is produced during the review.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "Each engineer completes a self-assessment first.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_8"]
+					},
+					{
+						"text": "The career-path tool stores assessments and computes scores automatically.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_16"]
+					},
+					{
+						"text": "The CPF Fullstack group met to calibrate the yearly expertise review before results are shared.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_17"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_export",
+			"primary_zone_id": "tmp_z_tool",
+			"content": {
+				"card_type": "action",
+				"title": "Export the calibrated scores",
+				"summary": "Once the campaign closes, the calibrated scores are exported.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "The HR partner will export the calibrated scores once the campaign closes.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_18"]
+					}
+				],
+				"action": {
+					"assignees": ["HR partner"],
+					"due_date": null,
+					"due_date_text": null,
+					"status": "open"
+				}
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_visible",
+			"primary_zone_id": "tmp_z_tool",
+			"content": {
+				"card_type": "question",
+				"title": "Show detailed criterion scores to engineers?",
+				"summary": "Open: whether engineers should see their detailed criterion scores in the tool.",
+				"rationale": null,
+				"epistemic_status": "unresolved",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "Open question: should engineers see their detailed criterion scores in the tool?",
+						"epistemic_status": "unresolved",
+						"evidence_ids": ["ev_19"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "add_relation",
+			"from_card_id": "tmp_c_export",
+			"to_card_id": "tmp_c_close",
+			"kind": "depends_on",
+			"inferred": false,
+			"rationale": "The export happens once the campaign closes.",
+			"evidence_ids": ["ev_18"]
+		}
+	],
+	"coverage": [
+		{
+			"knowledge_id": "k0",
+			"disposition": "ignored",
+			"target_ids": [],
+			"reason": "Describes the capture itself, not knowledge about the subject."
+		},
+		{
+			"knowledge_id": "k1",
+			"disposition": "created",
+			"target_ids": ["tmp_c_cal"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k2",
+			"disposition": "created",
+			"target_ids": ["tmp_c_strict"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k3",
+			"disposition": "created",
+			"target_ids": ["tmp_c_max"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k4",
+			"disposition": "created",
+			"target_ids": ["tmp_c_highest"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k5",
+			"disposition": "created",
+			"target_ids": ["tmp_c_levels"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k6",
+			"disposition": "created",
+			"target_ids": ["tmp_c_freeze"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k7",
+			"disposition": "created",
+			"target_ids": ["tmp_c_self"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k8",
+			"disposition": "created",
+			"target_ids": ["tmp_c_submit"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k9",
+			"disposition": "created",
+			"target_ids": ["tmp_c_examples"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k10",
+			"disposition": "created",
+			"target_ids": ["tmp_c_close"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k11",
+			"disposition": "created",
+			"target_ids": ["tmp_c_promo"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k12",
+			"disposition": "created",
+			"target_ids": ["tmp_c_midyear"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k13",
+			"disposition": "created",
+			"target_ids": ["tmp_c_finops"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k14",
+			"disposition": "created",
+			"target_ids": ["tmp_c_cost"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k15",
+			"disposition": "created",
+			"target_ids": ["tmp_c_flow"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k16",
+			"disposition": "created",
+			"target_ids": ["tmp_c_export"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k17",
+			"disposition": "created",
+			"target_ids": ["tmp_c_visible"],
+			"reason": null
+		}
+	],
+	"warnings": [
+		{
+			"kind": "insufficient_context",
+			"message": "The highest score observed in the session was not shared: only one engineer's score (186) is known.",
+			"entity_ids": ["tmp_c_highest"]
+		}
+	]
+}

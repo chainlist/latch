@@ -9,10 +9,12 @@ pub mod app_state;
 pub mod cards;
 pub mod evidence;
 pub mod relations;
+pub mod reset;
 pub mod runs;
 pub mod search;
 pub mod sources;
 pub mod structure;
+pub mod visuals;
 
 use rusqlite::types::Type;
 use rusqlite::{Connection, OptionalExtension, Params, Row};

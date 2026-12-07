@@ -5,6 +5,8 @@ use rusqlite::{params, Connection, OptionalExtension};
 use crate::error::AppResult;
 
 pub const LAST_LOCATION: &str = "last_location";
+/// The extraction provider chosen in Settings (never its key).
+pub const PROVIDER: &str = "provider";
 
 pub fn get(conn: &Connection, key: &str) -> AppResult<Option<String>> {
     Ok(conn.query_row("SELECT value FROM app_state WHERE key = ?1", params![key], |row| row.get(0)).optional()?)

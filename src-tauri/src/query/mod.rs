@@ -10,6 +10,7 @@ pub mod navigation;
 pub mod search;
 pub mod source;
 pub mod subject;
+pub mod visual;
 pub mod zone;
 
 use rusqlite::Row;

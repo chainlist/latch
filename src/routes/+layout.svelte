@@ -8,6 +8,7 @@
 	import { saveLocation } from '#lib/api/commands.ts';
 	import { locationOf, zoomLevel } from '#lib/navigation/routes.ts';
 	import CaptureDialog from '#lib/shell/CaptureDialog.svelte';
+	import SettingsDialog from '#lib/shell/SettingsDialog.svelte';
 	import TopBar from '#lib/shell/TopBar.svelte';
 
 	import type { LayoutProps } from './$types';
@@ -41,6 +42,7 @@
 	{@render children()}
 </main>
 <CaptureDialog />
+<SettingsDialog />
 
 <style>
 	main {

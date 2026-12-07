@@ -13,7 +13,12 @@ use crate::error::{AppError, AppResult};
 use crate::util::now_utc;
 
 /// Ordered migrations. Never edit one that has shipped; add a new one.
-const MIGRATIONS: &[(i64, &str)] = &[(1, include_str!("../migrations/0001_init.sql"))];
+const MIGRATIONS: &[(i64, &str)] = &[
+    (1, include_str!("../migrations/0001_init.sql")),
+    (2, include_str!("../migrations/0002_contract_v2.sql")),
+    (3, include_str!("../migrations/0003_run_usage.sql")),
+    (4, include_str!("../migrations/0004_run_steps.sql")),
+];
 
 /// SQLite page cache ceiling, in KiB (negative value in the pragma). Small on
 /// purpose: queries are indexed and the OS file cache does the rest.
@@ -60,6 +65,29 @@ impl Db {
         tx.commit()?;
         Ok(value)
     }
+
+    /// Runs `f` in a transaction that is always rolled back: to see what a
+    /// write would do (and read the state it would leave) without making it.
+    pub fn rehearse<T>(&self, f: impl FnOnce(&Transaction<'_>) -> AppResult<T>) -> AppResult<T> {
+        let mut conn = self.lock()?;
+        let tx = conn.transaction_with_behavior(TransactionBehavior::Immediate)?;
+        let value = f(&tx);
+        tx.rollback()?;
+        value
+    }
+}
+
+/// Runs `f` inside a savepoint of the open transaction. When `f` fails, what
+/// it wrote is rolled back and the transaction goes on; its error is
+/// returned in the inner result.
+pub fn attempt<T>(conn: &Connection, f: impl FnOnce() -> AppResult<T>) -> AppResult<AppResult<T>> {
+    conn.execute_batch("SAVEPOINT attempt")?;
+    let value = f();
+    if value.is_err() {
+        conn.execute_batch("ROLLBACK TO attempt")?;
+    }
+    conn.execute_batch("RELEASE attempt")?;
+    Ok(value)
 }
 
 /// Runs a query and maps every row. Statements are cached by SQL text, so
@@ -146,6 +174,40 @@ mod tests {
         assert!(result.is_err());
         let count: i64 = db.read(|c| Ok(c.query_row("SELECT COUNT(*) FROM app_state", [], |r| r.get(0))?)).unwrap();
         assert_eq!(count, 0);
+    }
+
+    fn app_state_rows(db: &Db) -> i64 {
+        db.read(|c| Ok(c.query_row("SELECT COUNT(*) FROM app_state", [], |r| r.get(0))?)).unwrap()
+    }
+
+    #[test]
+    fn a_rehearsal_writes_nothing() {
+        let db = Db::in_memory().unwrap();
+        let seen = db
+            .rehearse(|tx| {
+                tx.execute("INSERT INTO app_state (key, value) VALUES ('k', 'v')", [])?;
+                Ok(tx.query_row("SELECT COUNT(*) FROM app_state", [], |r| r.get::<_, i64>(0))?)
+            })
+            .unwrap();
+        assert_eq!(seen, 1, "the rehearsal sees its own writes");
+        assert_eq!(app_state_rows(&db), 0);
+    }
+
+    #[test]
+    fn a_failed_attempt_keeps_the_rest_of_the_transaction() {
+        let db = Db::in_memory().unwrap();
+        db.write(|tx| {
+            tx.execute("INSERT INTO app_state (key, value) VALUES ('kept', 'v')", [])?;
+            let failed: AppResult<()> = attempt(tx, || {
+                tx.execute("INSERT INTO app_state (key, value) VALUES ('dropped', 'v')", [])?;
+                Err(AppError::Validation("stop".into()))
+            })?;
+            assert!(failed.is_err());
+            attempt(tx, || Ok(tx.execute("INSERT INTO app_state (key, value) VALUES ('also', 'v')", [])?))??;
+            Ok(())
+        })
+        .unwrap();
+        assert_eq!(app_state_rows(&db), 2);
     }
 
     #[test]

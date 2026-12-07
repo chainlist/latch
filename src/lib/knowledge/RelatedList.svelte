@@ -19,6 +19,9 @@
 				<TypeIcon type={item.type} size={14} />
 				<span class="title">{item.title}</span>
 			</a>
+			{#each item.excerpts as excerpt, i (i)}
+				<blockquote>{excerpt}</blockquote>
+			{/each}
 			<span class="where">
 				<Chip color={item.home.colorKey}>{item.home.subjectTitle} / {item.home.zoneTitle}</Chip>
 				<StatusBadge status={item.epistemicStatus} quiet />
@@ -61,6 +64,14 @@
 	a:hover .title {
 		text-decoration: underline;
 		text-underline-offset: 3px;
+	}
+
+	blockquote {
+		margin: 2px 0 2px 22px;
+		padding-left: var(--space-2);
+		border-left: 2px solid var(--subject-line, var(--line));
+		font-size: var(--text-xs);
+		color: var(--ink-soft);
 	}
 
 	.where {

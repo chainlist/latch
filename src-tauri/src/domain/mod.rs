@@ -5,17 +5,23 @@ pub mod check;
 pub mod limits;
 pub mod payload;
 pub mod run;
+pub mod visual;
+
+/// The version of the provider contract every answer declares
+/// (`provider/knowledge-integration.schema.json`).
+pub const SCHEMA_VERSION: &str = "3.0";
 
 /// Declares a closed set of values stored as text in SQLite and sent as text
 /// over IPC. One declaration gives serde, SQL conversion and parsing, so a new
-/// value is added in exactly one place (plus the SQL CHECK in a migration and
-/// the TypeScript union in `src/lib/api/types.ts`).
+/// value is added in one place here (plus the SQL CHECK in a migration, the
+/// TypeScript union in `src/lib/api/types.ts` and, for values a model may
+/// send, `provider/knowledge-integration.schema.json`).
 macro_rules! string_enum {
-    ($(#[$meta:meta])* $name:ident { $($variant:ident => $text:literal),+ $(,)? }) => {
+    ($(#[$meta:meta])* $name:ident { $($(#[$vmeta:meta])* $variant:ident => $text:literal),+ $(,)? }) => {
         $(#[$meta])*
         #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
         pub enum $name {
-            $(#[serde(rename = $text)] $variant),+
+            $($(#[$vmeta])* #[serde(rename = $text)] $variant),+
         }
 
         impl $name {
@@ -97,6 +103,7 @@ string_enum!(
         Contradicts => "contradicts",
         Supersedes => "supersedes",
         PartOf => "part_of",
+        Mitigates => "mitigates",
     }
 );
 
@@ -111,33 +118,100 @@ string_enum!(
 );
 
 string_enum!(
-    /// Why an `update_card` changes a card. Supersession and dispute are
-    /// explicit, never implied by recency (spec 6.2 rule 7).
-    UpdateDisposition {
-        Enrich => "enrich",
-        Supersede => "supersede",
-        Dispute => "dispute",
-    }
-);
-
-string_enum!(
-    DiagramKind {
+    /// What a visual draws. Graph types use nodes, edges and groups; data
+    /// types use labeled rows of data.
+    VisualType {
+        Architecture => "architecture",
         Flow => "flow",
         Hierarchy => "hierarchy",
+        StateMachine => "state_machine",
         Comparison => "comparison",
         Timeline => "timeline",
         Metric => "metric",
-        None => "none",
+    }
+);
+
+impl VisualType {
+    pub fn is_graph(self) -> bool {
+        matches!(self, VisualType::Architecture | VisualType::Flow | VisualType::Hierarchy | VisualType::StateMachine)
+    }
+}
+
+string_enum!(
+    /// The level a visual belongs to, whatever it draws.
+    VisualScope {
+        Subject => "subject",
+        Zone => "zone",
+        Card => "card",
     }
 );
 
 string_enum!(
-    Tone {
-        Neutral => "neutral",
-        Accent => "accent",
-        Positive => "positive",
-        Warning => "warning",
-        Muted => "muted",
+    /// Which state of the world a visual shows.
+    VisualState {
+        Current => "current",
+        Target => "target",
+        Planned => "planned",
+        Historical => "historical",
+        Unspecified => "unspecified",
+    }
+);
+
+string_enum!(
+    /// What became of one knowledge unit the model found in a source.
+    CoverageDisposition {
+        Created => "created",
+        Integrated => "integrated",
+        AlreadyKnown => "already_known",
+        Ignored => "ignored",
+    }
+);
+
+string_enum!(
+    /// Why a model flags part of its proposal for the user's attention.
+    WarningKind {
+        PotentialDuplicate => "potential_duplicate",
+        InsufficientContext => "insufficient_context",
+        Conflict => "conflict",
+        Ambiguity => "ambiguity",
+    }
+);
+
+string_enum!(
+    /// The extraction provider chosen in Settings. `none` keeps every source
+    /// on this computer (spec 7: an external provider is opt-in).
+    ProviderKind {
+        None => "none",
+        OpenAi => "openai",
+    }
+);
+
+string_enum!(
+    /// The three provider calls of one run, in order. Each has its own
+    /// prompt, output schema and model, so the cheapest model that does a
+    /// step well can do it.
+    PipelineStep {
+        /// Knowledge units of the source and the excerpts that support them.
+        Extraction => "extraction",
+        /// Where each unit goes in the map: cards, revisions, links, conflicts.
+        Integration => "integration",
+        /// Overview visuals of the zones whose cards changed.
+        Visuals => "visuals",
+    }
+);
+
+impl PipelineStep {
+    pub const ALL: [PipelineStep; 3] = [PipelineStep::Extraction, PipelineStep::Integration, PipelineStep::Visuals];
+}
+
+string_enum!(
+    /// Where one step of a run stands, as the capture dialog shows it.
+    StepStatus {
+        Running => "running",
+        Done => "done",
+        /// Not needed: no zone's cards changed, so no visual can be stale.
+        Skipped => "skipped",
+        Failed => "failed",
     }
 );
 

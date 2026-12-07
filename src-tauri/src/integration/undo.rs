@@ -6,7 +6,7 @@ use rusqlite::Connection;
 use super::integrate::Change;
 use crate::domain::RunStatus;
 use crate::error::{AppError, AppResult};
-use crate::repo::{cards, evidence, relations, runs, search, structure};
+use crate::repo::{cards, relations, runs, search, structure, visuals};
 
 pub fn undo(conn: &Connection, run_id: &str) -> AppResult<()> {
     let run = runs::get(conn, run_id)?;
@@ -44,17 +44,29 @@ fn revert(conn: &Connection, change: &Change) -> AppResult<()> {
             search::remove(conn, search::CARD, id)?;
             cards::delete_card(conn, id)
         }
-        Change::Version { card_id, version_id, previous_version_id } => {
+        Change::Version { card_id, version_id, previous_version_id, previous_type } => {
             cards::set_current(conn, card_id, Some(previous_version_id))?;
+            if let Some(card_type) = previous_type {
+                cards::set_type(conn, card_id, *card_type)?;
+            }
             cards::delete_version(conn, version_id)?;
             search::index_card(conn, card_id)
         }
-        Change::Evidence { id } => evidence::delete(conn, id),
         Change::Membership { card_id, zone_id } => cards::delete_membership(conn, card_id, zone_id),
+        Change::Move { card_id, from_zone_id, from_slot, to_zone_id, was_member } => {
+            let previous = cards::PreviousPlace {
+                zone_id: from_zone_id.clone(),
+                layout_slot: *from_slot,
+                was_member: *was_member,
+            };
+            cards::unmove_card(conn, card_id, to_zone_id, &previous)
+        }
         Change::Relation { id } => relations::delete(conn, id),
         Change::SubjectRelation { id } => structure::delete_subject_relation(conn, id),
-        Change::Overview { subject_id, previous } => {
-            structure::set_overview(conn, subject_id, previous.as_deref()).map(|_| ())
+        Change::Visual { id } => visuals::delete_visual(conn, id),
+        Change::VisualVersion { visual_id, version_id, previous_version_id } => {
+            visuals::set_current(conn, visual_id, Some(previous_version_id))?;
+            visuals::delete_version(conn, version_id)
         }
     }
 }

@@ -5,7 +5,6 @@
 use rusqlite::{params, Connection, OptionalExtension};
 
 use super::cards;
-use crate::domain::payload::CardPayload;
 use crate::error::AppResult;
 
 pub const SUBJECT: &str = "subject";
@@ -47,28 +46,13 @@ fn index_titled(conn: &Connection, kind: &str, id: &str, sql: &str) -> AppResult
 pub fn index_card(conn: &Connection, id: &str) -> AppResult<()> {
     match cards::current(conn, id)? {
         Some(current) => {
-            let body = card_body(&current.content.summary, &current.content.payload);
-            put(conn, CARD, id, &current.content.title, &body)
+            let content = &current.content;
+            let body: Vec<&str> =
+                std::iter::once(content.summary.as_str()).chain(content.payload.searchable_text()).collect();
+            put(conn, CARD, id, &content.title, &body.join("\n"))
         }
         None => remove(conn, CARD, id),
     }
-}
-
-/// Searchable text of a card: its summary plus the payload's prose fields.
-fn card_body(summary: &str, payload: &CardPayload) -> String {
-    let mut parts: Vec<&str> = vec![summary];
-    let fields = [
-        &payload.rationale,
-        &payload.value,
-        &payload.unit,
-        &payload.scope,
-        &payload.owner,
-        &payload.impact,
-        &payload.mitigation,
-    ];
-    parts.extend(fields.into_iter().flatten().map(String::as_str));
-    parts.extend(payload.alternatives.iter().map(|a| a.label.as_str()));
-    parts.join("\n")
 }
 
 /// Turns what the user typed into a safe FTS5 expression: every word becomes
@@ -82,13 +66,6 @@ pub fn match_expression(query: &str) -> Option<String> {
         .map(|word| format!("\"{}\"*", word.to_lowercase()))
         .collect();
     (!terms.is_empty()).then(|| terms.join(" "))
-}
-
-/// Same, but any term may match: used to find merge candidates for a
-/// capture, ranked by relevance.
-pub fn any_of(words: &[String]) -> Option<String> {
-    let terms: Vec<String> = words.iter().map(|word| format!("\"{}\"", word.replace('"', ""))).collect();
-    (!terms.is_empty()).then(|| terms.join(" OR "))
 }
 
 #[cfg(test)]

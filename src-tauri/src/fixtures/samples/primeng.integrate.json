@@ -1,0 +1,551 @@
+{
+	"schema_version": "3.0",
+	"source_id": "{{source}}",
+	"operations": [
+		{
+			"type": "create_subject",
+			"temp_id": "tmp_s",
+			"title": "PrimeNG and Design System",
+			"description": "Component library, guidelines and their rollout"
+		},
+		{
+			"type": "create_zone",
+			"temp_id": "tmp_z_ui",
+			"subject_id": "tmp_s",
+			"title": "UI components",
+			"description": ""
+		},
+		{
+			"type": "create_zone",
+			"temp_id": "tmp_z_pendo",
+			"subject_id": "tmp_s",
+			"title": "Pendo integration",
+			"description": ""
+		},
+		{
+			"type": "create_zone",
+			"temp_id": "tmp_z_guide",
+			"subject_id": "tmp_s",
+			"title": "Design guidelines",
+			"description": ""
+		},
+		{
+			"type": "create_zone",
+			"temp_id": "tmp_z_prod",
+			"subject_id": "tmp_s",
+			"title": "Production migration",
+			"description": ""
+		},
+		{
+			"type": "create_zone",
+			"temp_id": "tmp_z_contrib",
+			"subject_id": "tmp_s",
+			"title": "Contribution workflow",
+			"description": ""
+		},
+		{
+			"type": "create_zone",
+			"temp_id": "tmp_z_cc",
+			"subject_id": "tmp_s",
+			"title": "Code Connect and Sandbox",
+			"description": ""
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_33",
+			"primary_zone_id": "tmp_z_ui",
+			"content": {
+				"card_type": "fact",
+				"title": "Compact control height",
+				"summary": "Input fields, dropdowns and buttons share one height in the compact density.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "Input fields, dropdowns and buttons share a 33px height in the compact density.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_1"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_buttons",
+			"primary_zone_id": "tmp_z_ui",
+			"content": {
+				"card_type": "fact",
+				"title": "Three button variants",
+				"summary": "The button component exposes primary, secondary and text variants only.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "The button component exposes primary, secondary and text variants only.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_2"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_wrap",
+			"primary_zone_id": "tmp_z_ui",
+			"content": {
+				"card_type": "decision",
+				"title": "Wrap PrimeNG, never fork it",
+				"summary": "Custom components wrap PrimeNG components instead of forking them.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "Custom components wrap PrimeNG components instead of forking them.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_3"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_csp",
+			"primary_zone_id": "tmp_z_pendo",
+			"content": {
+				"card_type": "fact",
+				"title": "Pendo blocked by the production CSP",
+				"summary": "Pendo guides do not load in production: the Content Security Policy blocks the Pendo script and API domains.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "Pendo guides do not load in production because the Content Security Policy blocks the Pendo script and API domains.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_4"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_cspfix",
+			"primary_zone_id": "tmp_z_pendo",
+			"content": {
+				"card_type": "fact",
+				"title": "CSP fix: allow the Pendo domains",
+				"summary": "Add the Pendo domains to the script-src and connect-src directives of the production CSP.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "The fix is to add the Pendo domains to the script-src and connect-src directives of the production CSP.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_5"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_cspaction",
+			"primary_zone_id": "tmp_z_pendo",
+			"content": {
+				"card_type": "action",
+				"title": "Update the production CSP",
+				"summary": "Update the production Content Security Policy for Pendo.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "The platform team will update the production CSP.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_6"]
+					}
+				],
+				"action": {
+					"assignees": ["Platform team"],
+					"due_date": null,
+					"due_date_text": null,
+					"status": "open"
+				}
+			}
+		},
+		{
+			"type": "add_relation",
+			"from_card_id": "tmp_c_cspfix",
+			"to_card_id": "tmp_c_csp",
+			"kind": "explains",
+			"inferred": false,
+			"rationale": "The fix lifts the block on the Pendo scripts.",
+			"evidence_ids": ["ev_5"]
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_link",
+			"primary_zone_id": "tmp_z_guide",
+			"content": {
+				"card_type": "question",
+				"title": "Final hyperlink color",
+				"summary": "Not decided. Design favours blue; several developers prefer black with an underline. The rule is postponed to the next design review.",
+				"rationale": null,
+				"epistemic_status": "disputed",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "The design team favours blue hyperlinks for better recognition.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_7"]
+					},
+					{
+						"text": "Several developers prefer black hyperlinks with an underline to match the current product.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_8"]
+					},
+					{
+						"text": "The final hyperlink color rule is postponed to the next design review.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_9"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_grid",
+			"primary_zone_id": "tmp_z_guide",
+			"content": {
+				"card_type": "fact",
+				"title": "4px spacing grid",
+				"summary": "Spacing uses a 4px base grid.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "Spacing uses a 4px base grid.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_10"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_pages",
+			"primary_zone_id": "tmp_z_prod",
+			"content": {
+				"card_type": "decision",
+				"title": "Page-by-page migration",
+				"summary": "Move to the new design system page by page, starting with the settings pages.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "The migration to the new design system happens page by page, starting with the settings pages.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_11"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_nomix",
+			"primary_zone_id": "tmp_z_prod",
+			"content": {
+				"card_type": "decision",
+				"title": "No mixed pages",
+				"summary": "A migrated page never mixes old and new components.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "Pages already migrated must not mix old and new components.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_12"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_needs",
+			"primary_zone_id": "tmp_z_contrib",
+			"content": {
+				"card_type": "fact",
+				"title": "What a request needs",
+				"summary": "A Figma design and a usage example, before review.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "A request needs a Figma design and a usage example before review.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_13"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_cadence",
+			"primary_zone_id": "tmp_z_contrib",
+			"content": {
+				"card_type": "fact",
+				"title": "Requests reviewed every two weeks",
+				"summary": "The design system team reviews requests every two weeks.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "The design system team reviews requests every two weeks.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_14"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_contrib",
+			"primary_zone_id": "tmp_z_contrib",
+			"content": {
+				"card_type": "mechanism",
+				"title": "Proposing a new component",
+				"summary": "Any team can propose a component; a complete request goes to the design system team's review.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "Any team can propose a new component through a design system request.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_15"]
+					},
+					{
+						"text": "A request needs a Figma design and a usage example before review.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_13"]
+					},
+					{
+						"text": "The design system team reviews requests every two weeks.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_14"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_codeconnect",
+			"primary_zone_id": "tmp_z_cc",
+			"content": {
+				"card_type": "reference",
+				"title": "Code Connect",
+				"summary": "Maps Figma components to their code snippets.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "Code Connect maps Figma components to their code snippets.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_16"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_sandbox",
+			"primary_zone_id": "tmp_z_cc",
+			"content": {
+				"card_type": "reference",
+				"title": "Sandbox",
+				"summary": "Lets developers try components in isolation before using them.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "The Sandbox lets developers try components in isolation before using them.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_17"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_sandboxq",
+			"primary_zone_id": "tmp_z_cc",
+			"content": {
+				"card_type": "question",
+				"title": "Publish the Sandbox to other departments?",
+				"summary": "Open: whether the Sandbox should be published for other departments.",
+				"rationale": null,
+				"epistemic_status": "unresolved",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "Open question: should the Sandbox be published for other departments?",
+						"epistemic_status": "unresolved",
+						"evidence_ids": ["ev_18"]
+					}
+				],
+				"action": null
+			}
+		}
+	],
+	"coverage": [
+		{
+			"knowledge_id": "k0",
+			"disposition": "ignored",
+			"target_ids": [],
+			"reason": "Describes the capture itself, not knowledge about the subject."
+		},
+		{
+			"knowledge_id": "k1",
+			"disposition": "created",
+			"target_ids": ["tmp_c_33"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k2",
+			"disposition": "created",
+			"target_ids": ["tmp_c_buttons"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k3",
+			"disposition": "created",
+			"target_ids": ["tmp_c_wrap"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k4",
+			"disposition": "created",
+			"target_ids": ["tmp_c_csp"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k5",
+			"disposition": "created",
+			"target_ids": ["tmp_c_cspfix"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k6",
+			"disposition": "created",
+			"target_ids": ["tmp_c_cspaction"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k7",
+			"disposition": "created",
+			"target_ids": ["tmp_c_link"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k8",
+			"disposition": "created",
+			"target_ids": ["tmp_c_grid"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k9",
+			"disposition": "created",
+			"target_ids": ["tmp_c_pages"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k10",
+			"disposition": "created",
+			"target_ids": ["tmp_c_nomix"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k11",
+			"disposition": "created",
+			"target_ids": ["tmp_c_needs"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k12",
+			"disposition": "created",
+			"target_ids": ["tmp_c_cadence"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k13",
+			"disposition": "created",
+			"target_ids": ["tmp_c_contrib"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k14",
+			"disposition": "created",
+			"target_ids": ["tmp_c_codeconnect"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k15",
+			"disposition": "created",
+			"target_ids": ["tmp_c_sandbox"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k16",
+			"disposition": "created",
+			"target_ids": ["tmp_c_sandboxq"],
+			"reason": null
+		}
+	],
+	"warnings": [
+		{
+			"kind": "conflict",
+			"message": "Design and several developers disagree on the hyperlink color; the rule is postponed to the next design review.",
+			"entity_ids": ["tmp_c_link"]
+		}
+	]
+}

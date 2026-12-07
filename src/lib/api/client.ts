@@ -1,4 +1,4 @@
-import { invoke, isTauri, type InvokeArgs } from '@tauri-apps/api/core';
+import { Channel, invoke, isTauri, type InvokeArgs } from '@tauri-apps/api/core';
 
 /** A failed command, as the backend reports it: `{ kind, message }`. */
 export class BackendError extends Error {
@@ -25,6 +25,14 @@ function isReported(value: unknown): value is { kind: string; message: string } 
 		typeof (value as { kind?: unknown }).kind === 'string' &&
 		typeof (value as { message?: unknown }).message === 'string'
 	);
+}
+
+/**
+ * A channel a command reports progress on, passed as one of its arguments.
+ * Outside the desktop app there is none (the call itself then fails).
+ */
+export function progress<T>(onmessage: (message: T) => void): Channel<T> | null {
+	return isTauri() ? new Channel<T>(onmessage) : null;
 }
 
 /**

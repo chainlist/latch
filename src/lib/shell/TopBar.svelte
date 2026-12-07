@@ -2,13 +2,14 @@
 	import ArrowLeft from '@lucide/svelte/icons/arrow-left';
 	import House from '@lucide/svelte/icons/house';
 	import Plus from '@lucide/svelte/icons/plus';
+	import Settings from '@lucide/svelte/icons/settings';
 	import { afterNavigate, goto } from '$app/navigation';
 	import { page } from '$app/state';
 
 	import { mapHref, subjectHref, zoomLevel } from '#lib/navigation/routes.ts';
 	import Button from '#lib/ui/Button.svelte';
 
-	import { openCapture } from './capture.svelte.ts';
+	import { openDialog } from './dialogs.svelte.ts';
 	import SearchBox from './SearchBox.svelte';
 
 	const ZOOM_LABELS = ['Map', 'Subject', 'Zone', 'Card'];
@@ -65,7 +66,14 @@
 	</div>
 	<div class="right">
 		<SearchBox />
-		<Button variant="primary" icon={Plus} onclick={openCapture}>Capture</Button>
+		<Button
+			variant="ghost"
+			icon={Settings}
+			onclick={() => openDialog('settings')}
+			aria-label="Settings"
+			title="Settings"
+		/>
+		<Button variant="primary" icon={Plus} onclick={() => openDialog('capture')}>Capture</Button>
 	</div>
 </header>
 

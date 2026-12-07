@@ -1,11 +1,25 @@
 import { describe, expect, it } from 'vitest';
 
-import type { DiagramEdge, DiagramNode } from '#lib/api/types.ts';
+import type { VisualEdge, VisualGroup, VisualNode } from '#lib/api/types.ts';
 
 import { layoutGraph, MAX_CHARS_PER_LINE, NODE_WIDTH, wrap } from './layout.ts';
 
-const nodes = (...ids: string[]): DiagramNode[] => ids.map((id) => ({ id, label: id }));
-const edge = (from: string, to: string): DiagramEdge => ({ from, to });
+const nodes = (...ids: string[]): VisualNode[] =>
+	ids.map((id) => ({ id, label: id, knowledgeRefs: [] }));
+const edge = (source: string, target: string): VisualEdge => ({
+	source,
+	target,
+	label: null,
+	directed: true,
+	inferred: false,
+	knowledgeRefs: []
+});
+const group = (id: string, ...nodeIds: string[]): VisualGroup => ({
+	id,
+	label: id,
+	nodeIds,
+	knowledgeRefs: []
+});
 
 describe('wrap', () => {
 	it('keeps short labels on one line', () => {
@@ -50,6 +64,14 @@ describe('layoutGraph', () => {
 		expect(layout.edges.map((e) => e.side)).toEqual([false, true]);
 	});
 
+	it('draws a loop as a visible arc on the side', () => {
+		const layout = layoutGraph(nodes('idle'), [edge('idle', 'idle')]);
+		const [loop] = layout.edges;
+		expect(loop!.side).toBe(true);
+		const ys = [...loop!.path.matchAll(/-?\d+(\.\d+)?/g)].map((m) => Number(m[0]));
+		expect(ys[1]).not.toBe(ys[7]);
+	});
+
 	it('never overlaps nodes of the same layer', () => {
 		const layout = layoutGraph(nodes('root', 'a', 'b', 'c'), [
 			edge('root', 'a'),
@@ -69,5 +91,34 @@ describe('layoutGraph', () => {
 		const first = layoutGraph(all, links);
 		expect(layoutGraph(all, links)).toEqual(first);
 		expect(first.edges).toHaveLength(2);
+	});
+
+	it('encloses exactly the members of a group', () => {
+		// b and d are in the group, c is not: they share a layer with it.
+		const layout = layoutGraph(
+			nodes('a', 'b', 'c', 'd'),
+			[edge('a', 'b'), edge('a', 'c'), edge('b', 'd'), edge('c', 'd')],
+			[group('tx', 'b', 'd'), group('empty', 'zzz')]
+		);
+		expect(layout.groups).toHaveLength(1);
+		const box = layout.groups[0]!;
+		const inside = (n: { x: number; y: number; width: number; height: number }) =>
+			n.x >= box.x &&
+			n.x + n.width <= box.x + box.width &&
+			n.y >= box.y &&
+			n.y + n.height <= box.y + box.height;
+		const [a, b, c, d] = layout.nodes;
+		expect(inside(b!) && inside(d!)).toBe(true);
+		expect(inside(a!) || inside(c!)).toBe(false);
+		// Its label fits above its first row, inside the drawing.
+		expect(box.y).toBeGreaterThanOrEqual(0);
+	});
+
+	it('lays out an ungrouped graph as before', () => {
+		const all = nodes('a', 'b', 'c');
+		const links = [edge('a', 'b'), edge('a', 'c')];
+		const plain = layoutGraph(all, links);
+		expect(layoutGraph(all, links, [])).toEqual(plain);
+		expect(plain.groups).toEqual([]);
 	});
 });

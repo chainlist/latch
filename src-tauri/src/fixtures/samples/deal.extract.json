@@ -1,0 +1,251 @@
+{
+	"schema_version": "3.0",
+	"source_id": "{{source}}",
+	"evidence": [
+		{
+			"id": "ev_1",
+			"quote": "The Curation team owns and builds the new Deal Service.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_2",
+			"quote": "The RTB core team reviews changes that touch the remaining core.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_3",
+			"quote": "The domain list will be kept inside the RTB core for the first step.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_4",
+			"quote": "Core deal data updates must stay inside one transaction.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_5",
+			"quote": "Other updates can happen outside the transaction through asynchronous Pub/Sub messages.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_6",
+			"quote": "The tech lead will verify whether the search index needs API updates.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_7",
+			"quote": "Open question: which services depend on the insertion service?",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_8",
+			"quote": "The API gateway routes deal requests to the Deal Service and other requests to the RTB core.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_9",
+			"quote": "The migration will be incremental, one endpoint family at a time.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_10",
+			"quote": "Each step is deployed separately and can be rolled back.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_11",
+			"quote": "A temporary gateway rule and manual testing cover the switch of each endpoint family.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_12",
+			"quote": "Avoid developing the same feature twice during the migration whenever possible.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_13",
+			"quote": "The deal logic will be extracted from the RTB core into a new Deal Service.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_14",
+			"quote": "The existing web API end-to-end tests are kept as a safety belt during the migration.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_15",
+			"quote": "New Deal Service code gets its own unit and contract tests.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_16",
+			"quote": "Q1 features could be implemented twice, once in the RTB core and once in the Deal Service.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_17",
+			"quote": "Two codebases will run in parallel for several months.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_18",
+			"quote": "Dependencies between teams must stay aligned during the extraction.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_19",
+			"quote": "Refine the migration plan before sizing.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_20",
+			"quote": "Size the epic tasks once the plan is refined.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_21",
+			"quote": "Assign task ownership inside the Curation team.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_22",
+			"quote": "The current estimate for the extraction is two quarters. This is a preliminary estimate, not a commitment.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_23",
+			"quote": "Synthetic sample capture for Vestige. Not a real meeting.",
+			"timestamp": null,
+			"url": null
+		}
+	],
+	"units": [
+		{
+			"id": "k0",
+			"description": "Note that the capture is a synthetic sample",
+			"evidence_ids": ["ev_23"]
+		},
+		{
+			"id": "k1",
+			"description": "Curation owns the Deal Service",
+			"evidence_ids": ["ev_1"]
+		},
+		{
+			"id": "k2",
+			"description": "RTB core team reviews core changes",
+			"evidence_ids": ["ev_2"]
+		},
+		{
+			"id": "k3",
+			"description": "Domain list stays in RTB core initially",
+			"evidence_ids": ["ev_3"]
+		},
+		{
+			"id": "k4",
+			"description": "Core deal updates are transactional",
+			"evidence_ids": ["ev_4"]
+		},
+		{
+			"id": "k5",
+			"description": "Verify search index API needs",
+			"evidence_ids": ["ev_6"]
+		},
+		{
+			"id": "k6",
+			"description": "Insertion service dependencies?",
+			"evidence_ids": ["ev_7"]
+		},
+		{
+			"id": "k7",
+			"description": "Request routing and update boundary",
+			"evidence_ids": ["ev_8"]
+		},
+		{
+			"id": "k8",
+			"description": "Incremental migration",
+			"evidence_ids": ["ev_9"]
+		},
+		{
+			"id": "k9",
+			"description": "Temporary gateway rule and manual testing",
+			"evidence_ids": ["ev_11"]
+		},
+		{
+			"id": "k10",
+			"description": "Avoid building features twice",
+			"evidence_ids": ["ev_12"]
+		},
+		{
+			"id": "k11",
+			"description": "Extraction plan",
+			"evidence_ids": ["ev_13"]
+		},
+		{
+			"id": "k12",
+			"description": "Keep the web API end-to-end tests",
+			"evidence_ids": ["ev_14"]
+		},
+		{
+			"id": "k13",
+			"description": "Unit and contract tests for new code",
+			"evidence_ids": ["ev_15"]
+		},
+		{
+			"id": "k14",
+			"description": "Duplicate implementation of Q1 features",
+			"evidence_ids": ["ev_16"]
+		},
+		{
+			"id": "k15",
+			"description": "Parallel codebases",
+			"evidence_ids": ["ev_17"]
+		},
+		{
+			"id": "k16",
+			"description": "Dependency alignment between teams",
+			"evidence_ids": ["ev_18"]
+		},
+		{
+			"id": "k17",
+			"description": "Refine the migration plan",
+			"evidence_ids": ["ev_19"]
+		},
+		{
+			"id": "k18",
+			"description": "Size the epic tasks",
+			"evidence_ids": ["ev_20"]
+		},
+		{
+			"id": "k19",
+			"description": "Assign task ownership",
+			"evidence_ids": ["ev_21"]
+		},
+		{
+			"id": "k20",
+			"description": "Preliminary extraction estimate",
+			"evidence_ids": ["ev_22"]
+		}
+	]
+}

@@ -1,0 +1,730 @@
+{
+	"schema_version": "3.0",
+	"source_id": "{{source}}",
+	"operations": [
+		{
+			"type": "create_subject",
+			"temp_id": "tmp_s",
+			"title": "Deal Service",
+			"description": "Extraction of the deal logic from the RTB core"
+		},
+		{
+			"type": "create_zone",
+			"temp_id": "tmp_z_arch",
+			"subject_id": "tmp_s",
+			"title": "Architecture",
+			"description": ""
+		},
+		{
+			"type": "create_zone",
+			"temp_id": "tmp_z_mig",
+			"subject_id": "tmp_s",
+			"title": "Migration strategy",
+			"description": ""
+		},
+		{
+			"type": "create_zone",
+			"temp_id": "tmp_z_own",
+			"subject_id": "tmp_s",
+			"title": "Team ownership",
+			"description": ""
+		},
+		{
+			"type": "create_zone",
+			"temp_id": "tmp_z_qa",
+			"subject_id": "tmp_s",
+			"title": "Quality and testing",
+			"description": ""
+		},
+		{
+			"type": "create_zone",
+			"temp_id": "tmp_z_risk",
+			"subject_id": "tmp_s",
+			"title": "Risks",
+			"description": ""
+		},
+		{
+			"type": "create_zone",
+			"temp_id": "tmp_z_epic",
+			"subject_id": "tmp_s",
+			"title": "Epic planning",
+			"description": ""
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_owner",
+			"primary_zone_id": "tmp_z_own",
+			"content": {
+				"card_type": "decision",
+				"title": "Curation owns the Deal Service",
+				"summary": "The Curation team owns and builds the new Deal Service.",
+				"rationale": null,
+				"epistemic_status": "agreed",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "The Curation team owns and builds the new Deal Service.",
+						"epistemic_status": "agreed",
+						"evidence_ids": ["ev_1"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_corereview",
+			"primary_zone_id": "tmp_z_own",
+			"content": {
+				"card_type": "fact",
+				"title": "RTB core team reviews core changes",
+				"summary": "Changes that touch the remaining RTB core are reviewed by the RTB core team.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "The RTB core team reviews changes that touch the remaining core.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_2"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_domain",
+			"primary_zone_id": "tmp_z_arch",
+			"content": {
+				"card_type": "decision",
+				"title": "Domain list stays in RTB core initially",
+				"summary": "For the first step, the domain list is kept inside the RTB core.",
+				"rationale": null,
+				"epistemic_status": "agreed",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "The domain list will be kept inside the RTB core for the first step.",
+						"epistemic_status": "agreed",
+						"evidence_ids": ["ev_3"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_tx",
+			"primary_zone_id": "tmp_z_arch",
+			"content": {
+				"card_type": "decision",
+				"title": "Core deal updates are transactional",
+				"summary": "Core deal data updates stay inside one transaction; other updates go through asynchronous Pub/Sub.",
+				"rationale": null,
+				"epistemic_status": "agreed",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "Core deal data updates must stay inside one transaction.",
+						"epistemic_status": "agreed",
+						"evidence_ids": ["ev_4"]
+					},
+					{
+						"text": "Other updates can happen outside the transaction through asynchronous Pub/Sub messages.",
+						"epistemic_status": "agreed",
+						"evidence_ids": ["ev_5"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_search",
+			"primary_zone_id": "tmp_z_arch",
+			"content": {
+				"card_type": "action",
+				"title": "Verify search index API needs",
+				"summary": "Check whether the search index needs API updates.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "The tech lead will verify whether the search index needs API updates.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_6"]
+					}
+				],
+				"action": {
+					"assignees": ["Tech lead"],
+					"due_date": null,
+					"due_date_text": null,
+					"status": "open"
+				}
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_insertion",
+			"primary_zone_id": "tmp_z_arch",
+			"content": {
+				"card_type": "question",
+				"title": "Insertion service dependencies?",
+				"summary": "Open: which services depend on the insertion service.",
+				"rationale": null,
+				"epistemic_status": "unresolved",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "Open question: which services depend on the insertion service?",
+						"epistemic_status": "unresolved",
+						"evidence_ids": ["ev_7"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_arch",
+			"primary_zone_id": "tmp_z_arch",
+			"content": {
+				"card_type": "mechanism",
+				"title": "Request routing and update boundary",
+				"summary": "The gateway splits traffic between the RTB core and the Deal Service; a deal update keeps core data in one transaction and sends the rest asynchronously.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "The API gateway routes deal requests to the Deal Service and other requests to the RTB core.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_8"]
+					},
+					{
+						"text": "The domain list will be kept inside the RTB core for the first step.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_3"]
+					},
+					{
+						"text": "Core deal data updates must stay inside one transaction.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_4"]
+					},
+					{
+						"text": "Other updates can happen outside the transaction through asynchronous Pub/Sub messages.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_5"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_incr",
+			"primary_zone_id": "tmp_z_mig",
+			"content": {
+				"card_type": "decision",
+				"title": "Incremental migration",
+				"summary": "Migrate one endpoint family at a time; each step is deployed separately and can be rolled back.",
+				"rationale": null,
+				"epistemic_status": "agreed",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "The migration will be incremental, one endpoint family at a time.",
+						"epistemic_status": "agreed",
+						"evidence_ids": ["ev_9"]
+					},
+					{
+						"text": "Each step is deployed separately and can be rolled back.",
+						"epistemic_status": "agreed",
+						"evidence_ids": ["ev_10"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_switch",
+			"primary_zone_id": "tmp_z_mig",
+			"content": {
+				"card_type": "fact",
+				"title": "Temporary gateway rule and manual testing",
+				"summary": "Each endpoint family switches over behind a temporary gateway rule, checked by manual testing.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "A temporary gateway rule and manual testing cover the switch of each endpoint family.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_11"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_nodup",
+			"primary_zone_id": "tmp_z_mig",
+			"content": {
+				"card_type": "decision",
+				"title": "Avoid building features twice",
+				"summary": "During the migration, avoid developing the same feature twice whenever possible.",
+				"rationale": null,
+				"epistemic_status": "agreed",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "Avoid developing the same feature twice during the migration whenever possible.",
+						"epistemic_status": "agreed",
+						"evidence_ids": ["ev_12"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_plan",
+			"primary_zone_id": "tmp_z_mig",
+			"content": {
+				"card_type": "mechanism",
+				"title": "Extraction plan",
+				"summary": "What stays in the RTB core, what moves to the Deal Service, and how the move is made safe. Conceptual, not a verified topology.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "The deal logic will be extracted from the RTB core into a new Deal Service.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_13"]
+					},
+					{
+						"text": "The domain list will be kept inside the RTB core for the first step.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_3"]
+					},
+					{
+						"text": "The Curation team owns and builds the new Deal Service.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_1"]
+					},
+					{
+						"text": "The migration will be incremental, one endpoint family at a time.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_9"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_e2e",
+			"primary_zone_id": "tmp_z_qa",
+			"content": {
+				"card_type": "decision",
+				"title": "Keep the web API end-to-end tests",
+				"summary": "The existing web API end-to-end tests stay in place during the migration.",
+				"rationale": "They act as a safety belt while endpoints move.",
+				"epistemic_status": "agreed",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "The existing web API end-to-end tests are kept as a safety belt during the migration.",
+						"epistemic_status": "agreed",
+						"evidence_ids": ["ev_14"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_newtests",
+			"primary_zone_id": "tmp_z_qa",
+			"content": {
+				"card_type": "decision",
+				"title": "Unit and contract tests for new code",
+				"summary": "New Deal Service code gets its own unit and contract tests.",
+				"rationale": null,
+				"epistemic_status": "agreed",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "New Deal Service code gets its own unit and contract tests.",
+						"epistemic_status": "agreed",
+						"evidence_ids": ["ev_15"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "add_relation",
+			"from_card_id": "tmp_c_e2e",
+			"to_card_id": "tmp_c_incr",
+			"kind": "related_to",
+			"inferred": true,
+			"rationale": "The tests guard each incremental step.",
+			"evidence_ids": []
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_riskdup",
+			"primary_zone_id": "tmp_z_risk",
+			"content": {
+				"card_type": "risk",
+				"title": "Duplicate implementation of Q1 features",
+				"summary": "Q1 features could be built twice: once in the RTB core and once in the Deal Service.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "Q1 features could be implemented twice, once in the RTB core and once in the Deal Service.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_16"]
+					},
+					{
+						"text": "Avoid developing the same feature twice during the migration whenever possible.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_12"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_riskpar",
+			"primary_zone_id": "tmp_z_risk",
+			"content": {
+				"card_type": "risk",
+				"title": "Parallel codebases",
+				"summary": "Two codebases will run in parallel for several months.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "Two codebases will run in parallel for several months.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_17"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_riskdeps",
+			"primary_zone_id": "tmp_z_risk",
+			"content": {
+				"card_type": "risk",
+				"title": "Dependency alignment between teams",
+				"summary": "Dependencies between teams must stay aligned during the extraction.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "Dependencies between teams must stay aligned during the extraction.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_18"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "add_relation",
+			"from_card_id": "tmp_c_nodup",
+			"to_card_id": "tmp_c_riskdup",
+			"kind": "mitigates",
+			"inferred": false,
+			"rationale": "Mitigation for the duplication risk.",
+			"evidence_ids": ["ev_12"]
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_refine",
+			"primary_zone_id": "tmp_z_epic",
+			"content": {
+				"card_type": "action",
+				"title": "Refine the migration plan",
+				"summary": "Refine the migration plan before sizing anything.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "Refine the migration plan before sizing.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_19"]
+					}
+				],
+				"action": {
+					"assignees": [],
+					"due_date": null,
+					"due_date_text": null,
+					"status": "open"
+				}
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_size",
+			"primary_zone_id": "tmp_z_epic",
+			"content": {
+				"card_type": "action",
+				"title": "Size the epic tasks",
+				"summary": "Size the epic tasks once the plan is refined.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "Size the epic tasks once the plan is refined.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_20"]
+					}
+				],
+				"action": {
+					"assignees": [],
+					"due_date": null,
+					"due_date_text": null,
+					"status": "open"
+				}
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_assign",
+			"primary_zone_id": "tmp_z_epic",
+			"content": {
+				"card_type": "action",
+				"title": "Assign task ownership",
+				"summary": "Assign task ownership inside the Curation team.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "Assign task ownership inside the Curation team.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_21"]
+					}
+				],
+				"action": {
+					"assignees": [],
+					"due_date": null,
+					"due_date_text": null,
+					"status": "open"
+				}
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_estimate",
+			"primary_zone_id": "tmp_z_epic",
+			"content": {
+				"card_type": "fact",
+				"title": "Preliminary extraction estimate",
+				"summary": "About two quarters for the extraction. A preliminary estimate, not a commitment.",
+				"rationale": null,
+				"epistemic_status": "proposed",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "The current estimate for the extraction is two quarters. This is a preliminary estimate, not a commitment.",
+						"epistemic_status": "proposed",
+						"evidence_ids": ["ev_22"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "add_relation",
+			"from_card_id": "tmp_c_size",
+			"to_card_id": "tmp_c_refine",
+			"kind": "depends_on",
+			"inferred": false,
+			"rationale": "Sizing waits for the refined plan.",
+			"evidence_ids": ["ev_20"]
+		},
+		{
+			"type": "add_relation",
+			"from_card_id": "tmp_c_assign",
+			"to_card_id": "tmp_c_owner",
+			"kind": "related_to",
+			"inferred": true,
+			"rationale": "Task ownership is assigned inside the team that owns the service.",
+			"evidence_ids": []
+		}
+	],
+	"coverage": [
+		{
+			"knowledge_id": "k0",
+			"disposition": "ignored",
+			"target_ids": [],
+			"reason": "Describes the capture itself, not knowledge about the subject."
+		},
+		{
+			"knowledge_id": "k1",
+			"disposition": "created",
+			"target_ids": ["tmp_c_owner"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k2",
+			"disposition": "created",
+			"target_ids": ["tmp_c_corereview"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k3",
+			"disposition": "created",
+			"target_ids": ["tmp_c_domain"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k4",
+			"disposition": "created",
+			"target_ids": ["tmp_c_tx"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k5",
+			"disposition": "created",
+			"target_ids": ["tmp_c_search"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k6",
+			"disposition": "created",
+			"target_ids": ["tmp_c_insertion"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k7",
+			"disposition": "created",
+			"target_ids": ["tmp_c_arch"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k8",
+			"disposition": "created",
+			"target_ids": ["tmp_c_incr"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k9",
+			"disposition": "created",
+			"target_ids": ["tmp_c_switch"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k10",
+			"disposition": "created",
+			"target_ids": ["tmp_c_nodup"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k11",
+			"disposition": "created",
+			"target_ids": ["tmp_c_plan"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k12",
+			"disposition": "created",
+			"target_ids": ["tmp_c_e2e"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k13",
+			"disposition": "created",
+			"target_ids": ["tmp_c_newtests"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k14",
+			"disposition": "created",
+			"target_ids": ["tmp_c_riskdup"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k15",
+			"disposition": "created",
+			"target_ids": ["tmp_c_riskpar"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k16",
+			"disposition": "created",
+			"target_ids": ["tmp_c_riskdeps"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k17",
+			"disposition": "created",
+			"target_ids": ["tmp_c_refine"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k18",
+			"disposition": "created",
+			"target_ids": ["tmp_c_size"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k19",
+			"disposition": "created",
+			"target_ids": ["tmp_c_assign"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k20",
+			"disposition": "created",
+			"target_ids": ["tmp_c_estimate"],
+			"reason": null
+		}
+	],
+	"warnings": [
+		{
+			"kind": "ambiguity",
+			"message": "Whether the search index needs API updates is still to be verified: its link to the Deal Service is drawn as inferred.",
+			"entity_ids": ["tmp_c_search"]
+		}
+	]
+}

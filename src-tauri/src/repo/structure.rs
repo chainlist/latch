@@ -4,7 +4,7 @@
 use rusqlite::{params, Connection, OptionalExtension};
 
 use super::{exists, find_by_title, next_slot};
-use crate::domain::{color_for_slot, RelationKind};
+use crate::domain::color_for_slot;
 use crate::error::AppResult;
 use crate::util::{new_id, now_utc};
 
@@ -72,54 +72,9 @@ pub fn card_subject(conn: &Connection, card_id: &str) -> AppResult<Option<String
         .optional()?)
 }
 
-/// The subject of the card an excerpt supports.
-pub fn evidence_subject(conn: &Connection, evidence_id: &str) -> AppResult<Option<String>> {
-    Ok(conn
-        .query_row(
-            "SELECT z.subject_id FROM evidence e
-             JOIN card_versions v ON v.id = e.version_id
-             JOIN memberships m ON m.card_id = v.card_id AND m.is_primary = 1
-             JOIN zones z ON z.id = m.zone_id
-             WHERE e.id = ?1",
-            params![evidence_id],
-            |row| row.get(0),
-        )
-        .optional()?)
-}
-
 pub fn touch_subject(conn: &Connection, id: &str) -> AppResult<()> {
     conn.execute("UPDATE subjects SET updated_at = ?2 WHERE id = ?1", params![id, now_utc()])?;
     Ok(())
-}
-
-/// Sets the card whose diagram is the subject's overview; returns the
-/// previous one so the change can be undone.
-pub fn set_overview(conn: &Connection, subject_id: &str, card_id: Option<&str>) -> AppResult<Option<String>> {
-    let previous: Option<String> =
-        conn.query_row("SELECT overview_card_id FROM subjects WHERE id = ?1", params![subject_id], |row| row.get(0))?;
-    conn.execute(
-        "UPDATE subjects SET overview_card_id = ?2, updated_at = ?3 WHERE id = ?1",
-        params![subject_id, card_id, now_utc()],
-    )?;
-    Ok(previous)
-}
-
-/// Inserts a subject relation unless the same one exists; `None` when it did.
-pub fn insert_subject_relation(
-    conn: &Connection,
-    from: &str,
-    to: &str,
-    kind: RelationKind,
-    inferred: bool,
-    rationale: Option<&str>,
-) -> AppResult<Option<String>> {
-    let id = new_id();
-    let inserted = conn.execute(
-        "INSERT OR IGNORE INTO subject_relations (id, from_subject_id, to_subject_id, kind, inferred, rationale)
-         VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
-        params![id, from, to, kind, inferred, rationale],
-    )?;
-    Ok((inserted == 1).then_some(id))
 }
 
 pub fn delete_subject(conn: &Connection, id: &str) -> AppResult<()> {

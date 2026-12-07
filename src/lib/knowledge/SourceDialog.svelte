@@ -10,10 +10,9 @@
 	import { resource } from '#lib/api/resource.svelte.ts';
 	import { formatDay, joinParts } from '#lib/domain/format.ts';
 	import Dialog from '#lib/ui/Dialog.svelte';
+	import ExternalLink from '#lib/ui/ExternalLink.svelte';
 	import Loading from '#lib/ui/Loading.svelte';
 	import Notice from '#lib/ui/Notice.svelte';
-
-	import ExternalLink from './ExternalLink.svelte';
 
 	type Props = {
 		/** The source to show; `null` keeps the dialog closed. */

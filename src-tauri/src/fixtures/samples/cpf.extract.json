@@ -1,0 +1,218 @@
+{
+	"schema_version": "3.0",
+	"source_id": "{{source}}",
+	"evidence": [
+		{
+			"id": "ev_1",
+			"quote": "Calibration compares assessments across teams so that the same level means the same thing everywhere.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_2",
+			"quote": "Scores were reviewed with strict scoring: a criterion only counts when there is a concrete example.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_3",
+			"quote": "Strict scoring was accepted because every team applied it the same way, so relative positions stay fair.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_4",
+			"quote": "The maximum possible expertise score is 215.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_5",
+			"quote": "The highest score observed in the session was not shared; one engineer scored 186.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_6",
+			"quote": "The framework has five levels, from Junior to Principal, each with a score threshold.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_7",
+			"quote": "Thresholds are not changed during a review campaign.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_8",
+			"quote": "Each engineer completes a self-assessment first.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_9",
+			"quote": "Managers submit the final assessments through the career-path tool.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_10",
+			"quote": "An assessment without examples is sent back to the manager.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_11",
+			"quote": "The campaign closes on December 12.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_12",
+			"quote": "Promotion proposals are discussed only after calibration is complete.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_13",
+			"quote": "Proposal: run a mid-year checkpoint next year. No decision was taken.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_14",
+			"quote": "FinOps skills are now part of the expertise grid for fullstack engineers.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_15",
+			"quote": "Cloud cost awareness is assessed with the same evidence rule as other criteria.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_16",
+			"quote": "The career-path tool stores assessments and computes scores automatically.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_17",
+			"quote": "The CPF Fullstack group met to calibrate the yearly expertise review before results are shared.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_18",
+			"quote": "Action: the HR partner will export the calibrated scores once the campaign closes.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_19",
+			"quote": "Open question: should engineers see their detailed criterion scores in the tool?",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_20",
+			"quote": "Synthetic sample capture for Vestige. Not a real meeting.",
+			"timestamp": null,
+			"url": null
+		}
+	],
+	"units": [
+		{
+			"id": "k0",
+			"description": "Note that the capture is a synthetic sample",
+			"evidence_ids": ["ev_20"]
+		},
+		{
+			"id": "k1",
+			"description": "Why calibrate",
+			"evidence_ids": ["ev_1"]
+		},
+		{
+			"id": "k2",
+			"description": "Strict scoring",
+			"evidence_ids": ["ev_2"]
+		},
+		{
+			"id": "k3",
+			"description": "Maximum possible expertise score",
+			"evidence_ids": ["ev_4"]
+		},
+		{
+			"id": "k4",
+			"description": "Highest observed score",
+			"evidence_ids": ["ev_5"]
+		},
+		{
+			"id": "k5",
+			"description": "Five levels with score thresholds",
+			"evidence_ids": ["ev_6"]
+		},
+		{
+			"id": "k6",
+			"description": "Thresholds frozen during a campaign",
+			"evidence_ids": ["ev_7"]
+		},
+		{
+			"id": "k7",
+			"description": "Self-assessment comes first",
+			"evidence_ids": ["ev_8"]
+		},
+		{
+			"id": "k8",
+			"description": "Managers submit final assessments",
+			"evidence_ids": ["ev_9"]
+		},
+		{
+			"id": "k9",
+			"description": "Assessments need examples",
+			"evidence_ids": ["ev_10"]
+		},
+		{
+			"id": "k10",
+			"description": "Campaign closes December 12",
+			"evidence_ids": ["ev_11"]
+		},
+		{
+			"id": "k11",
+			"description": "Promotions after calibration",
+			"evidence_ids": ["ev_12"]
+		},
+		{
+			"id": "k12",
+			"description": "Mid-year checkpoint next year?",
+			"evidence_ids": ["ev_13"]
+		},
+		{
+			"id": "k13",
+			"description": "FinOps skills in the expertise grid",
+			"evidence_ids": ["ev_14"]
+		},
+		{
+			"id": "k14",
+			"description": "Cloud cost awareness needs evidence too",
+			"evidence_ids": ["ev_15"]
+		},
+		{
+			"id": "k15",
+			"description": "From self-assessment to calibrated score",
+			"evidence_ids": ["ev_8"]
+		},
+		{
+			"id": "k16",
+			"description": "Export the calibrated scores",
+			"evidence_ids": ["ev_18"]
+		},
+		{
+			"id": "k17",
+			"description": "Show detailed criterion scores to engineers?",
+			"evidence_ids": ["ev_19"]
+		}
+	]
+}

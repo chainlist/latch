@@ -3,8 +3,8 @@
 
 	import type { EvidenceView } from '#lib/api/types.ts';
 	import { formatDay, joinParts } from '#lib/domain/format.ts';
+	import ExternalLink from '#lib/ui/ExternalLink.svelte';
 
-	import ExternalLink from './ExternalLink.svelte';
 	import type { SourceRequest } from './SourceDialog.svelte';
 
 	type Props = {

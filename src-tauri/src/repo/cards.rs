@@ -5,7 +5,7 @@ use rusqlite::{params, Connection, OptionalExtension};
 use super::{exists, json_column, next_slot};
 use crate::domain::payload::CardPayload;
 use crate::domain::{CardType, EpistemicStatus, LifecycleStatus};
-use crate::error::AppResult;
+use crate::error::{invalid, AppResult};
 use crate::util::{new_id, normalize_key, now_utc};
 
 /// The content of one revision.
@@ -24,6 +24,8 @@ pub struct CurrentVersion {
     pub revision: i64,
     pub card_type: CardType,
     pub content: VersionContent,
+    /// The run that wrote this revision, if any.
+    pub run_id: Option<String>,
 }
 
 /// Creates a card with its first revision; returns `(card_id, version_id)`.
@@ -87,7 +89,7 @@ pub fn current(conn: &Connection, card_id: &str) -> AppResult<Option<CurrentVers
     Ok(conn
         .query_row(
             "SELECT v.id, v.revision, c.type, v.title, v.summary, v.payload_json, v.epistemic_status,
-                    v.lifecycle_status, v.effective_date
+                    v.lifecycle_status, v.effective_date, v.run_id
              FROM cards c JOIN card_versions v ON v.id = c.current_version_id
              WHERE c.id = ?1",
             params![card_id],
@@ -104,20 +106,39 @@ pub fn current(conn: &Connection, card_id: &str) -> AppResult<Option<CurrentVers
                         lifecycle_status: row.get(7)?,
                         effective_date: row.get(8)?,
                     },
+                    run_id: row.get(9)?,
                 })
             },
         )
         .optional()?)
 }
 
-/// Rewrites the payload of a revision written in the same, still open,
-/// transaction (diagram refs resolved once the whole proposal is known).
+/// Rewrites a revision written by the run that is still open: its claims
+/// only know their evidence row ids once the rows exist, and a run that
+/// touches a card twice refines one revision instead of stacking two.
 /// Committed revisions are immutable and never passed here.
-pub fn set_payload(conn: &Connection, version_id: &str, payload: &CardPayload) -> AppResult<()> {
+pub fn rewrite_version(conn: &Connection, version_id: &str, content: &VersionContent) -> AppResult<()> {
     conn.execute(
-        "UPDATE card_versions SET payload_json = ?2 WHERE id = ?1",
-        params![version_id, serde_json::to_string(payload)?],
+        "UPDATE card_versions SET title = ?2, summary = ?3, payload_json = ?4, epistemic_status = ?5,
+                                  lifecycle_status = ?6, effective_date = ?7
+         WHERE id = ?1",
+        params![
+            version_id,
+            content.title,
+            content.summary,
+            serde_json::to_string(&content.payload)?,
+            content.epistemic_status,
+            content.lifecycle_status,
+            content.effective_date
+        ],
     )?;
+    Ok(())
+}
+
+/// A card's type is a property of the card, not of a revision: a question
+/// that gets answered can become a decision.
+pub fn set_type(conn: &Connection, card_id: &str, card_type: CardType) -> AppResult<()> {
+    conn.execute("UPDATE cards SET type = ?2 WHERE id = ?1", params![card_id, card_type])?;
     Ok(())
 }
 
@@ -162,8 +183,73 @@ pub fn add_membership(conn: &Connection, card_id: &str, zone_id: &str, primary: 
     Ok(inserted == 1)
 }
 
+/// Every zone that shows a card, its primary zone first.
+pub fn zones_of(conn: &Connection, card_id: &str) -> AppResult<Vec<String>> {
+    crate::db::all(
+        conn,
+        "SELECT zone_id FROM memberships WHERE card_id = ?1 ORDER BY is_primary DESC, layout_slot",
+        params![card_id],
+        |row| row.get(0),
+    )
+}
+
 pub fn delete_membership(conn: &Connection, card_id: &str, zone_id: &str) -> AppResult<()> {
     conn.execute("DELETE FROM memberships WHERE card_id = ?1 AND zone_id = ?2", params![card_id, zone_id])?;
+    Ok(())
+}
+
+/// Where a card's primary location was before a move.
+#[derive(Debug, Clone, PartialEq)]
+pub struct PreviousPlace {
+    pub zone_id: String,
+    pub layout_slot: i64,
+    /// The card was already shown in the new zone as a secondary location.
+    pub was_member: bool,
+}
+
+/// Makes `zone_id` the card's primary zone and takes the card out of its
+/// old primary zone. A secondary membership in `zone_id` becomes the
+/// primary one. `None` when the card is already there.
+pub fn move_card(conn: &Connection, card_id: &str, zone_id: &str) -> AppResult<Option<PreviousPlace>> {
+    let primary: Option<(String, i64)> = conn
+        .query_row(
+            "SELECT zone_id, layout_slot FROM memberships WHERE card_id = ?1 AND is_primary = 1",
+            params![card_id],
+            |row| Ok((row.get(0)?, row.get(1)?)),
+        )
+        .optional()?;
+    let Some((from, layout_slot)) = primary else {
+        return Err(invalid(format!("Card {card_id} has no primary zone to move from")));
+    };
+    if from == zone_id {
+        return Ok(None);
+    }
+    // At most one primary membership per card: leave before arriving.
+    delete_membership(conn, card_id, &from)?;
+    let was_member = conn.execute(
+        "UPDATE memberships SET is_primary = 1 WHERE card_id = ?1 AND zone_id = ?2",
+        params![card_id, zone_id],
+    )? == 1;
+    if !was_member {
+        add_membership(conn, card_id, zone_id, true)?;
+    }
+    Ok(Some(PreviousPlace { zone_id: from, layout_slot, was_member }))
+}
+
+/// Puts a moved card back in its old primary zone, in its old slot.
+pub fn unmove_card(conn: &Connection, card_id: &str, moved_to: &str, previous: &PreviousPlace) -> AppResult<()> {
+    if previous.was_member {
+        conn.execute(
+            "UPDATE memberships SET is_primary = 0 WHERE card_id = ?1 AND zone_id = ?2",
+            params![card_id, moved_to],
+        )?;
+    } else {
+        delete_membership(conn, card_id, moved_to)?;
+    }
+    conn.execute(
+        "INSERT INTO memberships (card_id, zone_id, is_primary, layout_slot) VALUES (?1, ?2, 1, ?3)",
+        params![card_id, previous.zone_id, previous.layout_slot],
+    )?;
     Ok(())
 }
 
@@ -177,7 +263,6 @@ pub fn delete_version(conn: &Connection, version_id: &str) -> AppResult<()> {
 /// Removes a card and everything that only exists because of it.
 pub fn delete_card(conn: &Connection, card_id: &str) -> AppResult<()> {
     set_current(conn, card_id, None)?;
-    conn.execute("UPDATE subjects SET overview_card_id = NULL WHERE overview_card_id = ?1", params![card_id])?;
     conn.execute(
         "DELETE FROM evidence WHERE version_id IN (SELECT id FROM card_versions WHERE card_id = ?1)",
         params![card_id],

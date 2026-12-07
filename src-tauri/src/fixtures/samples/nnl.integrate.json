@@ -1,0 +1,675 @@
+{
+	"schema_version": "3.0",
+	"source_id": "{{source}}",
+	"operations": [
+		{
+			"type": "create_subject",
+			"temp_id": "tmp_s",
+			"title": "Now / Next / Later",
+			"description": "Planning framework for epics across teams"
+		},
+		{
+			"type": "create_zone",
+			"temp_id": "tmp_z_hor",
+			"subject_id": "tmp_s",
+			"title": "Planning horizons",
+			"description": ""
+		},
+		{
+			"type": "create_zone",
+			"temp_id": "tmp_z_life",
+			"subject_id": "tmp_s",
+			"title": "Epic lifecycle",
+			"description": ""
+		},
+		{
+			"type": "create_zone",
+			"temp_id": "tmp_z_roles",
+			"subject_id": "tmp_s",
+			"title": "Roles",
+			"description": ""
+		},
+		{
+			"type": "create_zone",
+			"temp_id": "tmp_z_deps",
+			"subject_id": "tmp_s",
+			"title": "Cross-team dependencies",
+			"description": ""
+		},
+		{
+			"type": "create_zone",
+			"temp_id": "tmp_z_cap",
+			"subject_id": "tmp_s",
+			"title": "Delivery and capacity",
+			"description": ""
+		},
+		{
+			"type": "create_zone",
+			"temp_id": "tmp_z_tools",
+			"subject_id": "tmp_s",
+			"title": "Jira and APM tooling",
+			"description": ""
+		},
+		{
+			"type": "create_zone",
+			"temp_id": "tmp_z_init",
+			"subject_id": "tmp_s",
+			"title": "Initiatives",
+			"description": ""
+		},
+		{
+			"type": "create_zone",
+			"temp_id": "tmp_z_pilot",
+			"subject_id": "tmp_s",
+			"title": "Pilot launch",
+			"description": ""
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_horizons",
+			"primary_zone_id": "tmp_z_hor",
+			"content": {
+				"card_type": "mechanism",
+				"title": "Three planning horizons",
+				"summary": "Now is in delivery this quarter, Next is planned for the following quarter, Later is not planned yet.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "Now holds epics in delivery this quarter, Next holds epics planned for the following quarter, and Later holds ideas that are not planned yet.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_1"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_scope",
+			"primary_zone_id": "tmp_z_hor",
+			"content": {
+				"card_type": "fact",
+				"title": "Committed scope: Now and Next only",
+				"summary": "Only Now and Next epics have a committed scope.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "Only Now and Next epics have a committed scope.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_2"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_eta",
+			"primary_zone_id": "tmp_z_life",
+			"content": {
+				"card_type": "decision",
+				"title": "ETA committed when an epic enters Now",
+				"summary": "An ETA becomes a commitment only when the epic moves from Next to Now. Earlier estimates stay preliminary.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "An ETA is only committed when an epic moves from Next to Now.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_3"]
+					},
+					{
+						"text": "Before that, any estimate is preliminary and is not a commitment.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_4"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_lifecycle",
+			"primary_zone_id": "tmp_z_life",
+			"content": {
+				"card_type": "mechanism",
+				"title": "Epic lifecycle",
+				"summary": "An epic moves from Later to Next, then to Now, and is closed when its goals are delivered or dropped.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "An epic moves from Later to Next once it has a problem statement and a rough size.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_5"]
+					},
+					{
+						"text": "An ETA is only committed when an epic moves from Next to Now.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_3"]
+					},
+					{
+						"text": "An epic in Now is closed when its goals are delivered or explicitly dropped.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_6"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_closed",
+			"primary_zone_id": "tmp_z_life",
+			"content": {
+				"card_type": "fact",
+				"title": "When an epic is closed",
+				"summary": "An epic in Now is closed when its goals are delivered or explicitly dropped.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "An epic in Now is closed when its goals are delivered or explicitly dropped.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_6"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_pm",
+			"primary_zone_id": "tmp_z_roles",
+			"content": {
+				"card_type": "fact",
+				"title": "Product manager: problem and priority",
+				"summary": "The product manager owns the problem statement and the priority of each epic.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "The product manager owns the problem statement and the priority of each epic.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_7"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_names",
+			"primary_zone_id": "tmp_z_roles",
+			"content": {
+				"card_type": "fact",
+				"title": "Who names the Tech Owner",
+				"summary": "The engineering manager names the Tech Owner of each epic.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "The engineering manager names the Tech Owner of each epic.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_8"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_techowner",
+			"primary_zone_id": "tmp_z_roles",
+			"content": {
+				"card_type": "fact",
+				"title": "Tech Owner accountability",
+				"summary": "The Tech Owner is accountable for the technical plan and the delivery follow-up.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "The Tech Owner is accountable for the technical plan and the delivery follow-up.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_9"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_declare",
+			"primary_zone_id": "tmp_z_deps",
+			"content": {
+				"card_type": "decision",
+				"title": "Declare dependencies before Now",
+				"summary": "Dependencies are declared on the epic before it moves to Now.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "Dependencies are declared on the epic before it moves to Now.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_10"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_monthly",
+			"primary_zone_id": "tmp_z_deps",
+			"content": {
+				"card_type": "fact",
+				"title": "Monthly review of large dependencies",
+				"summary": "Large cross-team dependencies are synchronized in a dedicated monthly dependency review.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "Large cross-team dependencies are synchronized in a dedicated monthly dependency review.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_11"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_target",
+			"primary_zone_id": "tmp_z_cap",
+			"content": {
+				"card_type": "fact",
+				"title": "Delivery target",
+				"summary": "Teams aim to deliver 80% of the epics committed in Now each quarter.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "Teams aim to deliver 80% of the epics committed in Now each quarter.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_12"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_run",
+			"primary_zone_id": "tmp_z_cap",
+			"content": {
+				"card_type": "fact",
+				"title": "Capacity kept for run",
+				"summary": "About 20% of capacity is kept for run activities and support.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "About 20% of capacity is kept for run activities and support.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_13"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_label",
+			"primary_zone_id": "tmp_z_tools",
+			"content": {
+				"card_type": "fact",
+				"title": "Horizon label on every epic",
+				"summary": "Each epic carries a Now, Next or Later label in Jira.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "Each epic carries a Now, Next or Later label in Jira.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_14"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_apm",
+			"primary_zone_id": "tmp_z_tools",
+			"content": {
+				"card_type": "fact",
+				"title": "Monthly metrics to APM",
+				"summary": "Delivery metrics are reported from Jira to the APM dashboard every month.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "Delivery metrics are reported from Jira to the APM dashboard every month.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_15"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_initiative",
+			"primary_zone_id": "tmp_z_init",
+			"content": {
+				"card_type": "fact",
+				"title": "What an initiative is",
+				"summary": "Initiatives group epics that serve the same business objective.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "Initiatives group epics that serve the same business objective.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_16"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_span",
+			"primary_zone_id": "tmp_z_init",
+			"content": {
+				"card_type": "fact",
+				"title": "Initiatives span quarters and teams",
+				"summary": "An initiative can span several quarters and several teams.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "An initiative can span several quarters and several teams.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_17"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_pilot",
+			"primary_zone_id": "tmp_z_pilot",
+			"content": {
+				"card_type": "decision",
+				"title": "Pilot with two teams in January",
+				"summary": "The framework starts as a pilot with two teams in January.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "The framework starts as a pilot with two teams in January.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_18"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_pilotreview",
+			"primary_zone_id": "tmp_z_pilot",
+			"content": {
+				"card_type": "fact",
+				"title": "Pilot review after one quarter",
+				"summary": "The pilot is reviewed after one quarter, before a wider rollout.",
+				"rationale": null,
+				"epistemic_status": "reported",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "The pilot will be reviewed after one quarter before a wider rollout.",
+						"epistemic_status": "reported",
+						"evidence_ids": ["ev_19"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "create_card",
+			"temp_id": "tmp_c_pilotteams",
+			"primary_zone_id": "tmp_z_pilot",
+			"content": {
+				"card_type": "question",
+				"title": "Which teams join the pilot?",
+				"summary": "Not decided yet.",
+				"rationale": null,
+				"epistemic_status": "unresolved",
+				"lifecycle_status": "active",
+				"effective_date": null,
+				"claims": [
+					{
+						"text": "Which teams join the pilot is not decided yet.",
+						"epistemic_status": "unresolved",
+						"evidence_ids": ["ev_20"]
+					}
+				],
+				"action": null
+			}
+		},
+		{
+			"type": "add_relation",
+			"from_card_id": "tmp_c_names",
+			"to_card_id": "tmp_c_techowner",
+			"kind": "related_to",
+			"inferred": false,
+			"rationale": "The engineering manager is the one who names the Tech Owner.",
+			"evidence_ids": ["ev_8"]
+		},
+		{
+			"type": "add_relation",
+			"from_card_id": "tmp_c_declare",
+			"to_card_id": "tmp_c_monthly",
+			"kind": "related_to",
+			"inferred": true,
+			"rationale": "Declared dependencies feed the monthly review.",
+			"evidence_ids": []
+		},
+		{
+			"type": "add_relation",
+			"from_card_id": "tmp_c_eta",
+			"to_card_id": "{{card:Preliminary extraction estimate}}",
+			"kind": "related_to",
+			"inferred": true,
+			"rationale": "Contextual: under this framework an estimate stays preliminary until Now. The Deal Service estimate itself is unchanged.",
+			"evidence_ids": []
+		},
+		{
+			"type": "add_relation",
+			"from_card_id": "tmp_c_monthly",
+			"to_card_id": "{{card:Dependency alignment between teams}}",
+			"kind": "related_to",
+			"inferred": false,
+			"rationale": "The Deal Service extraction was given as an example of a large dependency between teams.",
+			"evidence_ids": ["ev_21"]
+		},
+		{
+			"type": "add_subject_relation",
+			"from_subject_id": "tmp_s",
+			"to_subject_id": "{{subject:Deal Service}}",
+			"kind": "related_to",
+			"inferred": true,
+			"rationale": "Contextual link: Deal Service epic planning and team dependencies relate to this framework. Not a project dependency, and not a pilot.",
+			"evidence_ids": []
+		}
+	],
+	"coverage": [
+		{
+			"knowledge_id": "k0",
+			"disposition": "ignored",
+			"target_ids": [],
+			"reason": "Describes the capture itself, not knowledge about the subject."
+		},
+		{
+			"knowledge_id": "k1",
+			"disposition": "created",
+			"target_ids": ["tmp_c_horizons"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k2",
+			"disposition": "created",
+			"target_ids": ["tmp_c_scope"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k3",
+			"disposition": "created",
+			"target_ids": ["tmp_c_eta"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k4",
+			"disposition": "created",
+			"target_ids": ["tmp_c_lifecycle"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k5",
+			"disposition": "created",
+			"target_ids": ["tmp_c_closed"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k6",
+			"disposition": "created",
+			"target_ids": ["tmp_c_pm"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k7",
+			"disposition": "created",
+			"target_ids": ["tmp_c_names"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k8",
+			"disposition": "created",
+			"target_ids": ["tmp_c_techowner"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k9",
+			"disposition": "created",
+			"target_ids": ["tmp_c_declare"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k10",
+			"disposition": "created",
+			"target_ids": ["tmp_c_monthly"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k11",
+			"disposition": "created",
+			"target_ids": ["tmp_c_target"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k12",
+			"disposition": "created",
+			"target_ids": ["tmp_c_run"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k13",
+			"disposition": "created",
+			"target_ids": ["tmp_c_label"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k14",
+			"disposition": "created",
+			"target_ids": ["tmp_c_apm"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k15",
+			"disposition": "created",
+			"target_ids": ["tmp_c_initiative"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k16",
+			"disposition": "created",
+			"target_ids": ["tmp_c_span"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k17",
+			"disposition": "created",
+			"target_ids": ["tmp_c_pilot"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k18",
+			"disposition": "created",
+			"target_ids": ["tmp_c_pilotreview"],
+			"reason": null
+		},
+		{
+			"knowledge_id": "k19",
+			"disposition": "created",
+			"target_ids": ["tmp_c_pilotteams"],
+			"reason": null
+		}
+	],
+	"warnings": [
+		{
+			"kind": "ambiguity",
+			"message": "The Deal Service extraction is cited as an example only: it is linked as context, not as a pilot of this framework.",
+			"entity_ids": ["{{subject:Deal Service}}"]
+		}
+	]
+}

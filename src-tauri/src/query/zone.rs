@@ -1,14 +1,16 @@
 //! Level 3: the cards of one zone, composed by the UI into decisions,
-//! mechanisms, open questions and so on (spec 5.3).
+//! mechanisms, open questions and so on, with the zone's visuals (spec 5.3).
 
 use rusqlite::{params, Connection, OptionalExtension};
 use serde::Serialize;
 
+use super::visual::{self, VisualView};
 use super::{
     read_card, read_place, read_subject, CardSummary, Label, Place, SubjectBadge, CARD_COLUMNS, CARD_COLUMN_COUNT,
     CURRENT_VERSION, PLACE_COLUMNS, PRIMARY_PLACE, SUBJECT_COLUMNS,
 };
 use crate::db::all;
+use crate::domain::VisualScope;
 use crate::error::AppResult;
 use crate::repo::found;
 
@@ -19,6 +21,7 @@ pub struct ZoneView {
     pub zone: ZoneHeader,
     /// Every zone of the subject, for moving sideways without going back up.
     pub siblings: Vec<Label>,
+    pub visuals: Vec<VisualView>,
     pub cards: Vec<ZoneCard>,
 }
 
@@ -79,5 +82,6 @@ pub fn get(conn: &Connection, zone_id: &str) -> AppResult<ZoneView> {
             })
         },
     )?;
-    Ok(ZoneView { subject, zone, siblings, cards })
+    let visuals = visual::for_owner(conn, VisualScope::Zone, zone_id)?;
+    Ok(ZoneView { subject, zone, siblings, visuals, cards })
 }

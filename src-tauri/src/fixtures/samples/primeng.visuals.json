@@ -1,0 +1,110 @@
+{
+	"schema_version": "3.0",
+	"source_id": "{{source}}",
+	"visuals": [
+		{
+			"temp_id": "tmp_v_c_contrib",
+			"visual_id": null,
+			"expected_revision": null,
+			"reason": "Overview of the zone.",
+			"visual": {
+				"title": "Proposing a new component",
+				"scope": "zone",
+				"owner_id": "tmp_z_contrib",
+				"type": "flow",
+				"state": "current",
+				"conceptual": false,
+				"knowledge_refs": ["tmp_c_contrib", "tmp_c_needs", "tmp_c_cadence"],
+				"nodes": [
+					{
+						"id": "team",
+						"label": "Any team",
+						"knowledge_refs": []
+					},
+					{
+						"id": "request",
+						"label": "Design system request",
+						"knowledge_refs": []
+					},
+					{
+						"id": "needs",
+						"label": "Figma design + usage example",
+						"knowledge_refs": ["tmp_c_needs"]
+					},
+					{
+						"id": "review",
+						"label": "Review every two weeks",
+						"knowledge_refs": ["tmp_c_cadence"]
+					}
+				],
+				"edges": [
+					{
+						"source": "team",
+						"target": "request",
+						"label": "proposes",
+						"directed": true,
+						"inferred": false,
+						"knowledge_refs": []
+					},
+					{
+						"source": "request",
+						"target": "needs",
+						"label": "requires",
+						"directed": true,
+						"inferred": false,
+						"knowledge_refs": []
+					},
+					{
+						"source": "needs",
+						"target": "review",
+						"label": null,
+						"directed": true,
+						"inferred": false,
+						"knowledge_refs": []
+					}
+				],
+				"groups": [],
+				"data": []
+			}
+		},
+		{
+			"temp_id": "tmp_v_links",
+			"visual_id": null,
+			"expected_revision": null,
+			"reason": "Compares the two options still under discussion.",
+			"visual": {
+				"title": "Hyperlink color options",
+				"scope": "card",
+				"owner_id": "tmp_c_link",
+				"type": "comparison",
+				"state": "unspecified",
+				"conceptual": false,
+				"knowledge_refs": ["tmp_c_link"],
+				"nodes": [],
+				"edges": [],
+				"groups": [],
+				"data": [
+					{
+						"label": "Blue hyperlinks",
+						"series": "Design team",
+						"value": null,
+						"unit": null,
+						"date": null,
+						"text": "Better recognition",
+						"knowledge_refs": ["tmp_c_link"]
+					},
+					{
+						"label": "Black, underlined",
+						"series": "Several developers",
+						"value": null,
+						"unit": null,
+						"date": null,
+						"text": "Matches the current product",
+						"knowledge_refs": ["tmp_c_link"]
+					}
+				]
+			}
+		}
+	],
+	"warnings": []
+}

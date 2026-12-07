@@ -3,10 +3,9 @@
 
 	import { getCard } from '#lib/api/commands.ts';
 	import { resource } from '#lib/api/resource.svelte.ts';
-	import type { EvidenceView } from '#lib/api/types.ts';
+	import type { CardDetail } from '#lib/api/types.ts';
 	import { CARD_TYPES, LIFECYCLE_STATUSES } from '#lib/domain/labels.ts';
-	import { cardHref, placeHref } from '#lib/navigation/routes.ts';
-	import Diagram from '#lib/diagram/Diagram.svelte';
+	import { placeHref } from '#lib/navigation/routes.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import Chip from '#lib/ui/Chip.svelte';
 	import Loading from '#lib/ui/Loading.svelte';
@@ -14,8 +13,10 @@
 	import Section from '#lib/ui/Section.svelte';
 	import StatusBadge from '#lib/ui/StatusBadge.svelte';
 	import TypeIcon from '#lib/ui/TypeIcon.svelte';
+	import VisualList from '#lib/visual/VisualList.svelte';
 
 	import CardFields from './CardFields.svelte';
+	import ClaimList from './ClaimList.svelte';
 	import EvidenceList from './EvidenceList.svelte';
 	import RelatedList from './RelatedList.svelte';
 	import SourceDialog, { type SourceRequest } from './SourceDialog.svelte';
@@ -32,8 +33,11 @@
 	const card = resource(() => cardId, getCard);
 	let source = $state<SourceRequest | null>(null);
 
-	const supporting = (evidence: EvidenceView[], key: string | null) =>
-		evidence.filter((item) => item.supports === key);
+	/** Excerpts no claim cites, such as those kept from an older revision format. */
+	const uncited = (detail: CardDetail) =>
+		detail.evidence.filter(
+			(item) => !detail.payload.claims.some((claim) => claim.evidenceIds.includes(item.id))
+		);
 </script>
 
 <aside class="panel" aria-label="Card details" data-color={card.data?.home.colorKey}>
@@ -53,8 +57,7 @@
 		<div class="body"><Notice tone="error">{card.error.message}</Notice></div>
 	{:else if card.data}
 		{@const data = card.data}
-		{@const alternatives = data.payload.alternatives ?? []}
-		{@const unattached = supporting(data.evidence, null)}
+		{@const unattached = uncited(data)}
 		<div class="body">
 			<div class="lead">
 				<h2>{data.title}</h2>
@@ -69,27 +72,18 @@
 
 			<CardFields payload={data.payload} effectiveDate={data.effectiveDate} />
 
-			{#if alternatives.length}
-				<Section title="Positions">
-					<ul class="alternatives">
-						{#each alternatives as alternative (alternative.key)}
-							{@const support = supporting(data.evidence, alternative.key)}
-							<li>
-								<strong>{alternative.label}</strong>
-								{#if alternative.detail}<p>{alternative.detail}</p>{/if}
-								{#if support.length}
-									<EvidenceList items={support} onshow={(r) => (source = r)} />
-								{/if}
-							</li>
-						{/each}
-					</ul>
+			{#if data.payload.claims.length}
+				<Section title="What the sources say" note={String(data.payload.claims.length)}>
+					<ClaimList
+						claims={data.payload.claims}
+						evidence={data.evidence}
+						onshow={(r) => (source = r)}
+					/>
 				</Section>
 			{/if}
 
-			{#if data.payload.diagram}
-				<Section title="How it works">
-					<Diagram diagram={data.payload.diagram} {cardHref} label={data.title} />
-				</Section>
+			{#if data.visuals.length}
+				<Section title="Visuals"><VisualList visuals={data.visuals} narrow /></Section>
 			{/if}
 
 			<Section title="Where it lives">
@@ -110,7 +104,7 @@
 			{/if}
 
 			{#if unattached.length}
-				<Section title="Evidence" note={String(unattached.length)}>
+				<Section title="Other evidence" note={String(unattached.length)}>
 					<EvidenceList items={unattached} onshow={(r) => (source = r)} />
 				</Section>
 			{/if}
@@ -180,27 +174,6 @@
 	.summary {
 		font-size: var(--text-lg);
 		line-height: 1.5;
-	}
-
-	.alternatives {
-		display: grid;
-		gap: var(--space-4);
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.alternatives li {
-		display: grid;
-		gap: var(--space-2);
-		padding: var(--space-3);
-		border: 1px solid var(--line);
-		border-radius: var(--radius);
-	}
-
-	.alternatives p {
-		font-size: var(--text-sm);
-		color: var(--ink-soft);
 	}
 
 	.places {

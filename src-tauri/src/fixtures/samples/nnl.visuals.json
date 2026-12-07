@@ -1,0 +1,157 @@
+{
+	"schema_version": "3.0",
+	"source_id": "{{source}}",
+	"visuals": [
+		{
+			"temp_id": "tmp_v_c_horizons",
+			"visual_id": null,
+			"expected_revision": null,
+			"reason": "Overview of the zone.",
+			"visual": {
+				"title": "Three planning horizons",
+				"scope": "zone",
+				"owner_id": "tmp_z_hor",
+				"type": "timeline",
+				"state": "current",
+				"conceptual": false,
+				"knowledge_refs": ["tmp_c_horizons"],
+				"nodes": [],
+				"edges": [],
+				"groups": [],
+				"data": [
+					{
+						"label": "Now",
+						"series": null,
+						"value": null,
+						"unit": null,
+						"date": "This quarter",
+						"text": "Epics in delivery",
+						"knowledge_refs": ["tmp_c_horizons"]
+					},
+					{
+						"label": "Next",
+						"series": null,
+						"value": null,
+						"unit": null,
+						"date": "Following quarter",
+						"text": "Epics planned",
+						"knowledge_refs": ["tmp_c_horizons"]
+					},
+					{
+						"label": "Later",
+						"series": null,
+						"value": null,
+						"unit": null,
+						"date": "Not planned",
+						"text": "Ideas",
+						"knowledge_refs": ["tmp_c_horizons"]
+					}
+				]
+			}
+		},
+		{
+			"temp_id": "tmp_v_c_lifecycle",
+			"visual_id": null,
+			"expected_revision": null,
+			"reason": "Overview of the subject.",
+			"visual": {
+				"title": "Epic lifecycle",
+				"scope": "subject",
+				"owner_id": "tmp_s",
+				"type": "flow",
+				"state": "current",
+				"conceptual": false,
+				"knowledge_refs": ["tmp_c_lifecycle"],
+				"nodes": [
+					{
+						"id": "later",
+						"label": "Later",
+						"knowledge_refs": []
+					},
+					{
+						"id": "next",
+						"label": "Next",
+						"knowledge_refs": []
+					},
+					{
+						"id": "now",
+						"label": "Now",
+						"knowledge_refs": []
+					},
+					{
+						"id": "closed",
+						"label": "Closed",
+						"knowledge_refs": []
+					}
+				],
+				"edges": [
+					{
+						"source": "later",
+						"target": "next",
+						"label": "problem statement + rough size",
+						"directed": true,
+						"inferred": false,
+						"knowledge_refs": []
+					},
+					{
+						"source": "next",
+						"target": "now",
+						"label": "ETA committed",
+						"directed": true,
+						"inferred": false,
+						"knowledge_refs": []
+					},
+					{
+						"source": "now",
+						"target": "closed",
+						"label": "goals delivered or dropped",
+						"directed": true,
+						"inferred": false,
+						"knowledge_refs": []
+					}
+				],
+				"groups": [],
+				"data": []
+			}
+		},
+		{
+			"temp_id": "tmp_v_capacity",
+			"visual_id": null,
+			"expected_revision": null,
+			"reason": "Shows the two quarterly ratios together.",
+			"visual": {
+				"title": "Quarterly targets",
+				"scope": "zone",
+				"owner_id": "tmp_z_cap",
+				"type": "metric",
+				"state": "current",
+				"conceptual": false,
+				"knowledge_refs": ["tmp_c_target", "tmp_c_run"],
+				"nodes": [],
+				"edges": [],
+				"groups": [],
+				"data": [
+					{
+						"label": "Delivery target",
+						"series": null,
+						"value": 80,
+						"unit": "%",
+						"date": null,
+						"text": "Epics committed in Now",
+						"knowledge_refs": ["tmp_c_target"]
+					},
+					{
+						"label": "Capacity kept for run",
+						"series": null,
+						"value": 20,
+						"unit": "%",
+						"date": null,
+						"text": "Run activities and support",
+						"knowledge_refs": ["tmp_c_run"]
+					}
+				]
+			}
+		}
+	],
+	"warnings": []
+}

@@ -9,7 +9,7 @@
 	import { count } from '#lib/domain/format.ts';
 	import { relatedSubjects } from '#lib/domain/map.ts';
 	import SubjectTile from '#lib/knowledge/SubjectTile.svelte';
-	import { openCapture } from '#lib/shell/capture.svelte.ts';
+	import { openDialog } from '#lib/shell/dialogs.svelte.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import Notice from '#lib/ui/Notice.svelte';
@@ -44,7 +44,7 @@
 		Capture a meeting summary, a transcript or a note. Vestige keeps the text and organizes it into
 		subjects, zones and cards you can find again later.
 		{#snippet actions()}
-			<Button variant="primary" icon={Plus} onclick={openCapture}>Capture</Button>
+			<Button variant="primary" icon={Plus} onclick={() => openDialog('capture')}>Capture</Button>
 			<Button icon={Sparkles} onclick={loadSampleMap} busy={loading}>Load sample map</Button>
 		{/snippet}
 	</EmptyState>

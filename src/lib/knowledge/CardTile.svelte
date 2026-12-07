@@ -2,7 +2,7 @@
 	import Quote from '@lucide/svelte/icons/quote';
 
 	import type { ZoneCard } from '#lib/api/types.ts';
-	import { withUnit } from '#lib/domain/format.ts';
+	import { formatDay, joinParts } from '#lib/domain/format.ts';
 	import { ACTION_STATUSES } from '#lib/domain/labels.ts';
 	import Chip from '#lib/ui/Chip.svelte';
 	import StatusBadge from '#lib/ui/StatusBadge.svelte';
@@ -16,7 +16,7 @@
 	};
 
 	let { card, href, focused }: Props = $props();
-	const payload = $derived(card.payload);
+	const action = $derived(card.payload.action);
 </script>
 
 <a
@@ -32,17 +32,19 @@
 		<h4>{card.title}</h4>
 	</div>
 
-	{#if payload.value}
-		<p class="value">{withUnit(payload.value, payload.unit)}</p>
-	{/if}
 	<p class="summary">{card.summary}</p>
 
 	<div class="foot">
 		<StatusBadge status={card.epistemicStatus} quiet />
-		{#if card.type === 'action' && payload.actionStatus}
-			<span class="meta">{ACTION_STATUSES[payload.actionStatus]}</span>
+		{#if action}
+			<span class="meta">
+				{joinParts([
+					ACTION_STATUSES[action.status],
+					action.assignees.join(', '),
+					action.dueDate ? `due ${formatDay(action.dueDate)}` : action.dueDateText
+				])}
+			</span>
 		{/if}
-		{#if payload.owner}<span class="meta">{payload.owner}</span>{/if}
 		{#if card.home}
 			<Chip
 				color={card.home.colorKey}
@@ -99,13 +101,6 @@
 		font-size: var(--text-md);
 		font-weight: 600;
 		line-height: 1.35;
-	}
-
-	.value {
-		font-size: var(--text-xl);
-		font-weight: 650;
-		letter-spacing: -0.01em;
-		color: var(--subject-title);
 	}
 
 	.summary {

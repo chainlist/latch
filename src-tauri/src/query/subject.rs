@@ -1,37 +1,27 @@
-//! Level 2: a subject's purpose, its overview diagram when one is supported,
-//! and every zone with a few preview labels (spec 5.2).
+//! Level 2: a subject's purpose, its overview visuals, and every zone with a
+//! few preview labels (spec 5.2).
 
 use std::collections::HashMap;
 
 use rusqlite::{params, Connection, OptionalExtension};
 use serde::Serialize;
 
+use super::visual::{self, VisualView};
 use super::{read_subject, SubjectBadge, SUBJECT_COLUMNS};
 use crate::db::all;
 use crate::domain::limits::ZONE_PREVIEW_LABELS;
-use crate::domain::payload::Diagram;
-use crate::domain::{CardType, EpistemicStatus, RelationKind};
+use crate::domain::{color_for_slot, RelationKind, VisualScope};
 use crate::error::AppResult;
-use crate::repo::{cards, found};
+use crate::repo::found;
 
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct SubjectView {
     pub subject: SubjectBadge,
-    pub overview: Option<Overview>,
+    /// Overviews that synthesize the subject's cards.
+    pub visuals: Vec<VisualView>,
     pub zones: Vec<ZonePreview>,
     pub related: Vec<RelatedSubject>,
-}
-
-#[derive(Debug, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct Overview {
-    pub card_id: String,
-    pub zone_id: String,
-    pub title: String,
-    pub summary: String,
-    pub epistemic_status: EpistemicStatus,
-    pub diagram: Diagram,
 }
 
 #[derive(Debug, Serialize)]
@@ -40,6 +30,9 @@ pub struct ZonePreview {
     pub id: String,
     pub title: String,
     pub description: Option<String>,
+    /// Stable per zone (spec 5.6): derived from its layout slot, which never
+    /// changes, from the same palette as subjects.
+    pub color_key: String,
     pub card_count: i64,
     /// Questions and unresolved or disputed claims.
     pub open_count: i64,
@@ -68,39 +61,18 @@ pub fn get(conn: &Connection, id: &str) -> AppResult<SubjectView> {
         )
         .optional()?;
     let subject = found(subject, || format!("subject {id}"))?;
-    Ok(SubjectView { overview: overview(conn, id)?, zones: zones(conn, id)?, related: related(conn, id)?, subject })
-}
-
-fn overview(conn: &Connection, subject_id: &str) -> AppResult<Option<Overview>> {
-    let row: Option<(String, String)> = conn
-        .query_row(
-            "SELECT s.overview_card_id, m.zone_id FROM subjects s
-             JOIN memberships m ON m.card_id = s.overview_card_id AND m.is_primary = 1
-             WHERE s.id = ?1",
-            params![subject_id],
-            |row| Ok((row.get(0)?, row.get(1)?)),
-        )
-        .optional()?;
-    let Some((card_id, zone_id)) = row else { return Ok(None) };
-    let Some(current) = cards::current(conn, &card_id)? else { return Ok(None) };
-    if current.card_type != CardType::Mechanism {
-        return Ok(None);
-    }
-    let content = current.content;
-    Ok(content.payload.diagram.map(|diagram| Overview {
-        card_id,
-        zone_id,
-        title: content.title,
-        summary: content.summary,
-        epistemic_status: content.epistemic_status,
-        diagram,
-    }))
+    Ok(SubjectView {
+        visuals: visual::for_owner(conn, VisualScope::Subject, id)?,
+        zones: zones(conn, id)?,
+        related: related(conn, id)?,
+        subject,
+    })
 }
 
 fn zones(conn: &Connection, subject_id: &str) -> AppResult<Vec<ZonePreview>> {
     let mut zones = all(
         conn,
-        "SELECT z.id, z.title, z.description,
+        "SELECT z.id, z.title, z.description, z.layout_slot,
                 (SELECT COUNT(*) FROM memberships m WHERE m.zone_id = z.id),
                 (SELECT COUNT(*) FROM memberships m
                    JOIN cards c ON c.id = m.card_id
@@ -114,8 +86,9 @@ fn zones(conn: &Connection, subject_id: &str) -> AppResult<Vec<ZonePreview>> {
                 id: row.get(0)?,
                 title: row.get(1)?,
                 description: row.get(2)?,
-                card_count: row.get(3)?,
-                open_count: row.get(4)?,
+                color_key: color_for_slot(row.get(3)?).to_string(),
+                card_count: row.get(4)?,
+                open_count: row.get(5)?,
                 previews: Vec::new(),
             })
         },

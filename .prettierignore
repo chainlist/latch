@@ -4,3 +4,6 @@ build/
 src-tauri/target/
 src-tauri/gen/
 docs/product-spec.md
+# The integration contract, kept exactly as written.
+src-tauri/src/provider/knowledge-integration.schema.json
+src-tauri/src/provider/prompts/

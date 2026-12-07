@@ -4,7 +4,7 @@
 use crate::error::{invalid, AppResult};
 use crate::util::{is_iso_date, is_safe_url};
 
-use super::limits::URL_MAX;
+use super::limits::{ID_MAX, URL_MAX};
 
 /// Required single-line or multi-line text: not blank, at most `max` chars,
 /// no control characters other than newlines and tabs.
@@ -55,10 +55,22 @@ pub fn max_items<T>(field: &str, items: &[T], max: usize) -> AppResult<()> {
     Ok(())
 }
 
-/// Rejects a value when it is not allowed for the current card type.
-pub fn absent<T>(field: &str, value: &Option<T>, owner: &str) -> AppResult<()> {
-    if value.is_some() {
-        return Err(invalid(format!("{field} is not allowed on a {owner} card")));
+/// A list that must hold between 1 and `max` items.
+pub fn some_items<T>(field: &str, items: &[T], max: usize) -> AppResult<()> {
+    if items.is_empty() {
+        return Err(invalid(format!("{field} must not be empty")));
+    }
+    max_items(field, items, max)
+}
+
+/// An identifier chosen by the model (a temporary id, a visual node id):
+/// 1 to `ID_MAX` characters, no spaces or control characters.
+pub fn id(field: &str, value: &str) -> AppResult<()> {
+    let ok = !value.is_empty()
+        && value.chars().count() <= ID_MAX
+        && !value.chars().any(|c| c.is_whitespace() || c.is_control());
+    if !ok {
+        return Err(invalid(format!("{field} '{value}' must be 1 to {ID_MAX} characters without spaces")));
     }
     Ok(())
 }

@@ -1,0 +1,240 @@
+{
+	"schema_version": "3.0",
+	"source_id": "{{source}}",
+	"evidence": [
+		{
+			"id": "ev_1",
+			"quote": "Now holds epics in delivery this quarter, Next holds epics planned for the following quarter, and Later holds ideas that are not planned yet.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_2",
+			"quote": "Only Now and Next epics have a committed scope.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_3",
+			"quote": "An ETA is only committed when an epic moves from Next to Now.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_4",
+			"quote": "Before that, any estimate is preliminary and is not a commitment.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_5",
+			"quote": "An epic moves from Later to Next once it has a problem statement and a rough size.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_6",
+			"quote": "An epic in Now is closed when its goals are delivered or explicitly dropped.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_7",
+			"quote": "The product manager owns the problem statement and the priority of each epic.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_8",
+			"quote": "The engineering manager names the Tech Owner of each epic.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_9",
+			"quote": "The Tech Owner is accountable for the technical plan and the delivery follow-up.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_10",
+			"quote": "Dependencies are declared on the epic before it moves to Now.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_11",
+			"quote": "Large cross-team dependencies are synchronized in a dedicated monthly dependency review.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_12",
+			"quote": "Teams aim to deliver 80% of the epics committed in Now each quarter.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_13",
+			"quote": "About 20% of capacity is kept for run activities and support.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_14",
+			"quote": "Each epic carries a Now, Next or Later label in Jira.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_15",
+			"quote": "Delivery metrics are reported from Jira to the APM dashboard every month.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_16",
+			"quote": "Initiatives group epics that serve the same business objective.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_17",
+			"quote": "An initiative can span several quarters and several teams.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_18",
+			"quote": "The framework starts as a pilot with two teams in January.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_19",
+			"quote": "The pilot will be reviewed after one quarter before a wider rollout.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_20",
+			"quote": "Which teams join the pilot is not decided yet.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_21",
+			"quote": "The Deal Service extraction was mentioned as an example of a large dependency between teams.",
+			"timestamp": null,
+			"url": null
+		},
+		{
+			"id": "ev_22",
+			"quote": "Synthetic sample capture for Vestige. Not a real meeting.",
+			"timestamp": null,
+			"url": null
+		}
+	],
+	"units": [
+		{
+			"id": "k0",
+			"description": "Note that the capture is a synthetic sample",
+			"evidence_ids": ["ev_22"]
+		},
+		{
+			"id": "k1",
+			"description": "Three planning horizons",
+			"evidence_ids": ["ev_1"]
+		},
+		{
+			"id": "k2",
+			"description": "Committed scope: Now and Next only",
+			"evidence_ids": ["ev_2"]
+		},
+		{
+			"id": "k3",
+			"description": "ETA committed when an epic enters Now",
+			"evidence_ids": ["ev_3"]
+		},
+		{
+			"id": "k4",
+			"description": "Epic lifecycle",
+			"evidence_ids": ["ev_5"]
+		},
+		{
+			"id": "k5",
+			"description": "When an epic is closed",
+			"evidence_ids": ["ev_6"]
+		},
+		{
+			"id": "k6",
+			"description": "Product manager: problem and priority",
+			"evidence_ids": ["ev_7"]
+		},
+		{
+			"id": "k7",
+			"description": "Who names the Tech Owner",
+			"evidence_ids": ["ev_8"]
+		},
+		{
+			"id": "k8",
+			"description": "Tech Owner accountability",
+			"evidence_ids": ["ev_9"]
+		},
+		{
+			"id": "k9",
+			"description": "Declare dependencies before Now",
+			"evidence_ids": ["ev_10"]
+		},
+		{
+			"id": "k10",
+			"description": "Monthly review of large dependencies",
+			"evidence_ids": ["ev_11"]
+		},
+		{
+			"id": "k11",
+			"description": "Delivery target",
+			"evidence_ids": ["ev_12"]
+		},
+		{
+			"id": "k12",
+			"description": "Capacity kept for run",
+			"evidence_ids": ["ev_13"]
+		},
+		{
+			"id": "k13",
+			"description": "Horizon label on every epic",
+			"evidence_ids": ["ev_14"]
+		},
+		{
+			"id": "k14",
+			"description": "Monthly metrics to APM",
+			"evidence_ids": ["ev_15"]
+		},
+		{
+			"id": "k15",
+			"description": "What an initiative is",
+			"evidence_ids": ["ev_16"]
+		},
+		{
+			"id": "k16",
+			"description": "Initiatives span quarters and teams",
+			"evidence_ids": ["ev_17"]
+		},
+		{
+			"id": "k17",
+			"description": "Pilot with two teams in January",
+			"evidence_ids": ["ev_18"]
+		},
+		{
+			"id": "k18",
+			"description": "Pilot review after one quarter",
+			"evidence_ids": ["ev_19"]
+		},
+		{
+			"id": "k19",
+			"description": "Which teams join the pilot?",
+			"evidence_ids": ["ev_20"]
+		}
+	]
+}

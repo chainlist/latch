@@ -3,15 +3,13 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 
-	import type { CardType, ZoneCard } from '#lib/api/types.ts';
+	import type { CardType, VisualCard, ZoneCard } from '#lib/api/types.ts';
 	import { count } from '#lib/domain/format.ts';
 	import { CARD_TYPE_ORDER, CARD_TYPES } from '#lib/domain/labels.ts';
 	import CardPanel from '#lib/knowledge/CardPanel.svelte';
 	import CardTile from '#lib/knowledge/CardTile.svelte';
-	import MechanismCard from '#lib/knowledge/MechanismCard.svelte';
 	import { zoneTransition } from '#lib/knowledge/transition-names.ts';
 	import {
-		cardHref,
 		focusedCard,
 		mapHref,
 		subjectHref,
@@ -21,6 +19,7 @@
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import PageHeader from '#lib/ui/PageHeader.svelte';
 	import Section from '#lib/ui/Section.svelte';
+	import VisualList from '#lib/visual/VisualList.svelte';
 
 	import type { PageProps } from './$types';
 
@@ -29,20 +28,19 @@
 	const subject = $derived(view.subject);
 	const focused = $derived(focusedCard(page.url));
 
-	const mechanisms = $derived(view.cards.filter((card) => card.type === 'mechanism'));
 	const groups = $derived(
-		CARD_TYPE_ORDER.filter((type) => type !== 'mechanism')
-			.map((type): [CardType, ZoneCard[]] => [
-				type,
-				view.cards.filter((card) => card.type === type)
-			])
-			.filter(([, cards]) => cards.length > 0)
+		CARD_TYPE_ORDER.map((type): [CardType, ZoneCard[]] => [
+			type,
+			view.cards.filter((card) => card.type === type)
+		]).filter(([, cards]) => cards.length > 0)
 	);
 
 	const focusHref = (cardId: string) => withFocusedCard(page.url, cardId);
 	/** Cards of this zone open in place; others go to their own zone. */
-	const nodeHref = (cardId: string) =>
-		view.cards.some((card) => card.id === cardId) ? focusHref(cardId) : cardHref(cardId);
+	const visualCardHref = (card: VisualCard) =>
+		view.cards.some((own) => own.id === card.id)
+			? focusHref(card.id)
+			: zoneHref(card.subjectId, card.zoneId, card.id);
 
 	function closePanel() {
 		void goto(withFocusedCard(page.url, null), { reset: false });
@@ -94,14 +92,11 @@
 		</EmptyState>
 	{/if}
 
-	{#each mechanisms as card (card.id)}
-		<MechanismCard
-			{card}
-			href={focusHref(card.id)}
-			focused={focused === card.id}
-			cardHref={nodeHref}
-		/>
-	{/each}
+	{#if view.visuals.length}
+		<section aria-label="Overview of {view.zone.title}">
+			<VisualList visuals={view.visuals} cardHref={visualCardHref} />
+		</section>
+	{/if}
 
 	{#if groups.length}
 		<div class="groups">

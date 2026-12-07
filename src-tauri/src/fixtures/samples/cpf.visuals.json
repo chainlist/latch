@@ -1,0 +1,123 @@
+{
+	"schema_version": "3.0",
+	"source_id": "{{source}}",
+	"visuals": [
+		{
+			"temp_id": "tmp_v_c_flow",
+			"visual_id": null,
+			"expected_revision": null,
+			"reason": "Overview of the subject.",
+			"visual": {
+				"title": "From self-assessment to calibrated score",
+				"scope": "subject",
+				"owner_id": "tmp_s",
+				"type": "flow",
+				"state": "current",
+				"conceptual": false,
+				"knowledge_refs": ["tmp_c_flow", "tmp_c_self", "tmp_c_submit", "tmp_c_cal", "tmp_c_export"],
+				"nodes": [
+					{
+						"id": "self",
+						"label": "Self-assessment",
+						"knowledge_refs": ["tmp_c_self"]
+					},
+					{
+						"id": "submit",
+						"label": "Manager submits in the tool",
+						"knowledge_refs": ["tmp_c_submit"]
+					},
+					{
+						"id": "score",
+						"label": "Score computed by the tool",
+						"knowledge_refs": []
+					},
+					{
+						"id": "cal",
+						"label": "Calibration",
+						"knowledge_refs": ["tmp_c_cal"]
+					},
+					{
+						"id": "export",
+						"label": "HR export after close",
+						"knowledge_refs": ["tmp_c_export"]
+					}
+				],
+				"edges": [
+					{
+						"source": "self",
+						"target": "submit",
+						"label": null,
+						"directed": true,
+						"inferred": false,
+						"knowledge_refs": []
+					},
+					{
+						"source": "submit",
+						"target": "score",
+						"label": null,
+						"directed": true,
+						"inferred": false,
+						"knowledge_refs": []
+					},
+					{
+						"source": "score",
+						"target": "cal",
+						"label": null,
+						"directed": true,
+						"inferred": false,
+						"knowledge_refs": []
+					},
+					{
+						"source": "cal",
+						"target": "export",
+						"label": null,
+						"directed": true,
+						"inferred": false,
+						"knowledge_refs": []
+					}
+				],
+				"groups": [],
+				"data": []
+			}
+		},
+		{
+			"temp_id": "tmp_v_scores",
+			"visual_id": null,
+			"expected_revision": null,
+			"reason": "Puts the one shared score next to the maximum.",
+			"visual": {
+				"title": "Expertise scores",
+				"scope": "zone",
+				"owner_id": "tmp_z_cal",
+				"type": "metric",
+				"state": "current",
+				"conceptual": false,
+				"knowledge_refs": ["tmp_c_max", "tmp_c_highest"],
+				"nodes": [],
+				"edges": [],
+				"groups": [],
+				"data": [
+					{
+						"label": "Maximum possible score",
+						"series": null,
+						"value": 215,
+						"unit": "points",
+						"date": null,
+						"text": null,
+						"knowledge_refs": ["tmp_c_max"]
+					},
+					{
+						"label": "One engineer's score",
+						"series": null,
+						"value": 186,
+						"unit": "points",
+						"date": null,
+						"text": "Not the highest observed",
+						"knowledge_refs": ["tmp_c_highest"]
+					}
+				]
+			}
+		}
+	],
+	"warnings": []
+}

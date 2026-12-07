@@ -1,0 +1,264 @@
+{
+	"schema_version": "3.0",
+	"source_id": "{{source}}",
+	"visuals": [
+		{
+			"temp_id": "tmp_v_c_arch",
+			"visual_id": null,
+			"expected_revision": null,
+			"reason": "Overview of the zone.",
+			"visual": {
+				"title": "Request routing and update boundary",
+				"scope": "zone",
+				"owner_id": "tmp_z_arch",
+				"type": "flow",
+				"state": "target",
+				"conceptual": false,
+				"knowledge_refs": ["tmp_c_arch", "tmp_c_domain", "tmp_c_tx", "tmp_c_search"],
+				"nodes": [
+					{
+						"id": "gw",
+						"label": "API gateway",
+						"knowledge_refs": []
+					},
+					{
+						"id": "core",
+						"label": "RTB core",
+						"knowledge_refs": []
+					},
+					{
+						"id": "deal",
+						"label": "Deal Service",
+						"knowledge_refs": []
+					},
+					{
+						"id": "domain",
+						"label": "Domain list",
+						"knowledge_refs": ["tmp_c_domain"]
+					},
+					{
+						"id": "update",
+						"label": "Deal update",
+						"knowledge_refs": ["tmp_c_tx"]
+					},
+					{
+						"id": "txn",
+						"label": "Core data: inside transaction",
+						"knowledge_refs": []
+					},
+					{
+						"id": "async",
+						"label": "Other updates: async Pub/Sub",
+						"knowledge_refs": []
+					},
+					{
+						"id": "search",
+						"label": "Search index",
+						"knowledge_refs": ["tmp_c_search"]
+					}
+				],
+				"edges": [
+					{
+						"source": "gw",
+						"target": "core",
+						"label": "other requests",
+						"directed": true,
+						"inferred": false,
+						"knowledge_refs": []
+					},
+					{
+						"source": "gw",
+						"target": "deal",
+						"label": "deal requests",
+						"directed": true,
+						"inferred": false,
+						"knowledge_refs": []
+					},
+					{
+						"source": "core",
+						"target": "domain",
+						"label": null,
+						"directed": true,
+						"inferred": false,
+						"knowledge_refs": []
+					},
+					{
+						"source": "deal",
+						"target": "update",
+						"label": null,
+						"directed": true,
+						"inferred": false,
+						"knowledge_refs": []
+					},
+					{
+						"source": "update",
+						"target": "txn",
+						"label": null,
+						"directed": true,
+						"inferred": false,
+						"knowledge_refs": []
+					},
+					{
+						"source": "update",
+						"target": "async",
+						"label": null,
+						"directed": true,
+						"inferred": false,
+						"knowledge_refs": []
+					},
+					{
+						"source": "deal",
+						"target": "search",
+						"label": "to verify",
+						"directed": true,
+						"inferred": true,
+						"knowledge_refs": []
+					}
+				],
+				"groups": [
+					{
+						"id": "txn",
+						"label": "One transaction",
+						"node_ids": ["update", "txn"],
+						"knowledge_refs": ["tmp_c_tx"]
+					}
+				],
+				"data": []
+			}
+		},
+		{
+			"temp_id": "tmp_v_c_plan",
+			"visual_id": null,
+			"expected_revision": null,
+			"reason": "Overview of the subject.",
+			"visual": {
+				"title": "Extraction plan",
+				"scope": "subject",
+				"owner_id": "tmp_s",
+				"type": "hierarchy",
+				"state": "target",
+				"conceptual": true,
+				"knowledge_refs": ["tmp_c_plan", "tmp_c_domain", "tmp_c_owner", "tmp_c_incr", "tmp_c_e2e"],
+				"nodes": [
+					{
+						"id": "rtb",
+						"label": "RTB core today",
+						"knowledge_refs": []
+					},
+					{
+						"id": "rest",
+						"label": "Remaining RTB core",
+						"knowledge_refs": []
+					},
+					{
+						"id": "deal",
+						"label": "New Deal Service",
+						"knowledge_refs": []
+					},
+					{
+						"id": "domain",
+						"label": "Domain list retained",
+						"knowledge_refs": ["tmp_c_domain"]
+					},
+					{
+						"id": "owner",
+						"label": "Built and owned by Curation",
+						"knowledge_refs": ["tmp_c_owner"]
+					},
+					{
+						"id": "incr",
+						"label": "Incremental migration",
+						"knowledge_refs": ["tmp_c_incr"]
+					},
+					{
+						"id": "e2e",
+						"label": "Existing E2E tests kept",
+						"knowledge_refs": ["tmp_c_e2e"]
+					}
+				],
+				"edges": [
+					{
+						"source": "rtb",
+						"target": "rest",
+						"label": null,
+						"directed": true,
+						"inferred": false,
+						"knowledge_refs": []
+					},
+					{
+						"source": "rtb",
+						"target": "deal",
+						"label": null,
+						"directed": true,
+						"inferred": false,
+						"knowledge_refs": []
+					},
+					{
+						"source": "rest",
+						"target": "domain",
+						"label": null,
+						"directed": true,
+						"inferred": false,
+						"knowledge_refs": []
+					},
+					{
+						"source": "deal",
+						"target": "owner",
+						"label": null,
+						"directed": true,
+						"inferred": false,
+						"knowledge_refs": []
+					},
+					{
+						"source": "deal",
+						"target": "incr",
+						"label": null,
+						"directed": true,
+						"inferred": false,
+						"knowledge_refs": []
+					},
+					{
+						"source": "incr",
+						"target": "e2e",
+						"label": null,
+						"directed": true,
+						"inferred": false,
+						"knowledge_refs": []
+					}
+				],
+				"groups": [],
+				"data": []
+			}
+		},
+		{
+			"temp_id": "tmp_v_estimate",
+			"visual_id": null,
+			"expected_revision": null,
+			"reason": "Shows the estimate and that it is not a commitment.",
+			"visual": {
+				"title": "Extraction estimate",
+				"scope": "card",
+				"owner_id": "tmp_c_estimate",
+				"type": "metric",
+				"state": "planned",
+				"conceptual": false,
+				"knowledge_refs": ["tmp_c_estimate"],
+				"nodes": [],
+				"edges": [],
+				"groups": [],
+				"data": [
+					{
+						"label": "Preliminary estimate",
+						"series": null,
+						"value": 2,
+						"unit": "quarters",
+						"date": null,
+						"text": "Not a commitment",
+						"knowledge_refs": ["tmp_c_estimate"]
+					}
+				]
+			}
+		}
+	],
+	"warnings": []
+}

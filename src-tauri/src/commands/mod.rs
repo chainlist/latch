@@ -8,6 +8,7 @@
 pub mod capture;
 pub mod knowledge;
 pub mod navigation;
+pub mod settings;
 
 use tauri::State;
 

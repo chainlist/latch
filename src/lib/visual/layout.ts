@@ -1,13 +1,15 @@
 /**
- * Deterministic layered layout for `flow` and `hierarchy` diagrams
- * (spec 5.7): the same diagram always draws the same way. Nodes go top to
- * bottom by longest path from the sources; edges that would point upwards
- * (cycles) are drawn around the side instead of reversing the layout.
+ * Deterministic layered layout for graph visuals (architecture, flow,
+ * hierarchy, states; spec 5.7): the same visual always draws the same way.
+ * Nodes go top to bottom by longest path from the sources; edges that would
+ * point upwards (cycles) and loops are drawn around the side instead of
+ * reversing the layout. Each group gets a column band of its own, so its
+ * boundary never encloses a node outside it.
  *
- * Diagrams are small (24 nodes at most), so clarity beats cleverness.
+ * Visuals are small (30 nodes at most), so clarity beats cleverness.
  */
 
-import type { DiagramEdge, DiagramNode } from '#lib/api/types.ts';
+import type { VisualEdge, VisualGroup, VisualNode } from '#lib/api/types.ts';
 
 export const NODE_WIDTH = 168;
 export const LINE_HEIGHT = 16;
@@ -21,9 +23,13 @@ export const MARGIN = 8;
 export const LABEL_POSITION = 0.62;
 /** Room on the right for edges drawn around the side. */
 export const SIDE_LANE = 48;
+/** Space between a group's boundary and its nodes. */
+export const GROUP_PADDING = 12;
+/** Room for a group's label above its first row. */
+export const GROUP_LABEL = 18;
 
 export interface PlacedNode {
-	node: DiagramNode;
+	node: VisualNode;
 	x: number;
 	y: number;
 	width: number;
@@ -32,12 +38,20 @@ export interface PlacedNode {
 }
 
 export interface PlacedEdge {
-	edge: DiagramEdge;
+	edge: VisualEdge;
 	path: string;
 	labelX: number;
 	labelY: number;
-	/** Drawn around the side: same layer or pointing back up. */
+	/** Drawn around the side: same layer, pointing back up, or a loop. */
 	side: boolean;
+}
+
+export interface PlacedGroup {
+	group: VisualGroup;
+	x: number;
+	y: number;
+	width: number;
+	height: number;
 }
 
 export interface GraphLayout {
@@ -45,6 +59,7 @@ export interface GraphLayout {
 	height: number;
 	nodes: PlacedNode[];
 	edges: PlacedEdge[];
+	groups: PlacedGroup[];
 }
 
 /** Word-wraps a label into at most `maxLines` lines, ending with an ellipsis if cut. */
@@ -146,10 +161,38 @@ function ordering(
 	}
 }
 
-export function layoutGraph(nodes: DiagramNode[], edges: DiagramEdge[]): GraphLayout {
+/**
+ * Column bands: one per group (`-1` for ungrouped nodes), ordered by where
+ * the ordering put their members so that edges stay short.
+ */
+function bandOrder(layers: number[][], home: number[]): number[] {
+	const sums = new Map<number, { total: number; count: number }>();
+	for (const row of layers) {
+		row.forEach((node, i) => {
+			const key = home[node] ?? -1;
+			const entry = sums.get(key) ?? { total: 0, count: 0 };
+			entry.total += (i + 0.5) / row.length;
+			entry.count += 1;
+			sums.set(key, entry);
+		});
+	}
+	const mean = (key: number) => {
+		const entry = sums.get(key);
+		return entry ? entry.total / entry.count : 0;
+	};
+	return [...sums.keys()].sort((a, b) => mean(a) - mean(b) || a - b);
+}
+
+export function layoutGraph(
+	nodes: VisualNode[],
+	edges: VisualEdge[],
+	groups: VisualGroup[] = []
+): GraphLayout {
 	const index = new Map(nodes.map((node, i) => [node.id, i]));
-	const kept = edges.filter((edge) => index.has(edge.from) && index.has(edge.to));
-	const links = kept.map((edge) => [index.get(edge.from), index.get(edge.to)] as [number, number]);
+	const kept = edges.filter((edge) => index.has(edge.source) && index.has(edge.target));
+	const links = kept.map(
+		(edge) => [index.get(edge.source), index.get(edge.target)] as [number, number]
+	);
 	const forward = forwardEdges(nodes.length, links);
 	const layerOf = layering(nodes.length, links, forward);
 
@@ -165,31 +208,64 @@ export function layoutGraph(nodes: DiagramNode[], edges: DiagramEdge[]): GraphLa
 	ordering(layers, children, false);
 	ordering(layers, parents, true);
 
+	// A node belongs to the first group that lists it.
+	const drawn = groups.filter((group) => group.nodeIds.some((id) => index.has(id)));
+	const home = nodes.map((node) => drawn.findIndex((group) => group.nodeIds.includes(node.id)));
+	const grouped = drawn.length > 0;
+	const bands = bandOrder(layers, home);
+	const rowWidth = (count: number) => count * NODE_WIDTH + Math.max(0, count - 1) * GAP_X;
+	const padding = (band: number) => (band >= 0 ? GROUP_PADDING : 0);
+	const bandWidths = bands.map((band) => {
+		const slots = Math.max(0, ...layers.map((row) => row.filter((n) => home[n] === band).length));
+		return rowWidth(slots) + 2 * padding(band);
+	});
+	const bandsWidth = bandWidths.reduce((a, b) => a + b, 0) + Math.max(0, bands.length - 1) * GAP_X;
+	const contentWidth = Math.max(NODE_WIDTH, bandsWidth);
+	const bandStarts: number[] = [];
+	let start = MARGIN + (contentWidth - bandsWidth) / 2;
+	for (const width of bandWidths) {
+		bandStarts.push(start);
+		start += width + GAP_X;
+	}
+
 	const lines = nodes.map((node) => wrap(node.label));
 	const heightOf = (node: number) => NODE_PADDING_Y * 2 + (lines[node]?.length ?? 1) * LINE_HEIGHT;
-	const rowWidth = (row: number[]) => row.length * NODE_WIDTH + Math.max(0, row.length - 1) * GAP_X;
-	const contentWidth = Math.max(NODE_WIDTH, ...layers.map(rowWidth));
 	const hasSide = links.some(([from, to], i) => !forward[i] || layerOf[from] === layerOf[to]);
 
 	const placed: PlacedNode[] = new Array(nodes.length);
-	let y = MARGIN;
+	let y = MARGIN + (grouped ? GROUP_PADDING + GROUP_LABEL : 0);
 	for (const row of layers) {
 		const rowHeight = Math.max(...row.map(heightOf));
-		let x = MARGIN + (contentWidth - rowWidth(row)) / 2;
-		for (const node of row) {
-			const height = heightOf(node);
-			placed[node] = {
-				node: nodes[node] as DiagramNode,
-				x,
-				y: y + (rowHeight - height) / 2,
-				width: NODE_WIDTH,
-				height,
-				lines: lines[node] ?? []
-			};
-			x += NODE_WIDTH + GAP_X;
-		}
+		bands.forEach((band, b) => {
+			const members = row.filter((node) => home[node] === band);
+			const inner = (bandWidths[b] ?? 0) - 2 * padding(band);
+			let x = (bandStarts[b] ?? MARGIN) + padding(band) + (inner - rowWidth(members.length)) / 2;
+			for (const node of members) {
+				const height = heightOf(node);
+				placed[node] = {
+					node: nodes[node] as VisualNode,
+					x,
+					y: y + (rowHeight - height) / 2,
+					width: NODE_WIDTH,
+					height,
+					lines: lines[node] ?? []
+				};
+				x += NODE_WIDTH + GAP_X;
+			}
+		});
 		y += rowHeight + GAP_Y;
 	}
+
+	const placedGroups = drawn.map((group): PlacedGroup => {
+		const members = group.nodeIds
+			.map((id) => placed[index.get(id) ?? -1])
+			.filter((node): node is PlacedNode => node !== undefined);
+		const left = Math.min(...members.map((m) => m.x)) - GROUP_PADDING;
+		const top = Math.min(...members.map((m) => m.y)) - GROUP_PADDING - GROUP_LABEL;
+		const right = Math.max(...members.map((m) => m.x + m.width)) + GROUP_PADDING;
+		const bottom = Math.max(...members.map((m) => m.y + m.height)) + GROUP_PADDING;
+		return { group, x: left, y: top, width: right - left, height: bottom - top };
+	});
 
 	const placedEdges = kept.map((edge, i): PlacedEdge => {
 		const [fromIndex, toIndex] = links[i] as [number, number];
@@ -197,10 +273,12 @@ export function layoutGraph(nodes: DiagramNode[], edges: DiagramEdge[]): GraphLa
 		const b = placed[toIndex] as PlacedNode;
 		const side = !forward[i] || layerOf[fromIndex] === layerOf[toIndex];
 		if (side) {
+			// A loop leaves and re-enters the same side at different heights.
+			const loop = fromIndex === toIndex;
 			const sx = a.x + a.width;
-			const sy = a.y + a.height / 2;
+			const sy = a.y + a.height * (loop ? 0.3 : 0.5);
 			const tx = b.x + b.width;
-			const ty = b.y + b.height / 2;
+			const ty = b.y + b.height * (loop ? 0.7 : 0.5);
 			const bulge = Math.max(sx, tx) + SIDE_LANE - 8;
 			return {
 				edge,
@@ -227,8 +305,9 @@ export function layoutGraph(nodes: DiagramNode[], edges: DiagramEdge[]): GraphLa
 
 	return {
 		width: MARGIN * 2 + contentWidth + (hasSide ? SIDE_LANE : 0),
-		height: Math.max(y - GAP_Y + MARGIN, MARGIN * 2),
+		height: Math.max(y - GAP_Y + MARGIN + (grouped ? GROUP_PADDING : 0), MARGIN * 2),
 		nodes: placed,
-		edges: placedEdges
+		edges: placedEdges,
+		groups: placedGroups
 	};
 }
