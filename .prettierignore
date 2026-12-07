@@ -1,0 +1,6 @@
+pnpm-lock.yaml
+build/
+.svelte-kit/
+src-tauri/target/
+src-tauri/gen/
+docs/product-spec.md

@@ -1,0 +1,38 @@
+Synthetic sample capture for Vestige. Not a real meeting.
+Deal-service plan review #2, November 30.
+
+Context
+The deal logic will be extracted from the RTB core into a new Deal Service.
+
+Ownership
+- The Curation team owns and builds the new Deal Service.
+- The RTB core team reviews changes that touch the remaining core.
+
+Architecture
+- The API gateway routes deal requests to the Deal Service and other requests to the RTB core.
+- The domain list will be kept inside the RTB core for the first step.
+- Core deal data updates must stay inside one transaction.
+- Other updates can happen outside the transaction through asynchronous Pub/Sub messages.
+- The tech lead will verify whether the search index needs API updates.
+- Open question: which services depend on the insertion service?
+
+Migration strategy
+- The migration will be incremental, one endpoint family at a time.
+- Each step is deployed separately and can be rolled back.
+- A temporary gateway rule and manual testing cover the switch of each endpoint family.
+- Avoid developing the same feature twice during the migration whenever possible.
+
+Quality and testing
+- The existing web API end-to-end tests are kept as a safety belt during the migration.
+- New Deal Service code gets its own unit and contract tests.
+
+Risks
+- Q1 features could be implemented twice, once in the RTB core and once in the Deal Service.
+- Two codebases will run in parallel for several months.
+- Dependencies between teams must stay aligned during the extraction.
+
+Epic planning
+- Refine the migration plan before sizing.
+- Size the epic tasks once the plan is refined.
+- Assign task ownership inside the Curation team.
+- The current estimate for the extraction is two quarters. This is a preliminary estimate, not a commitment.

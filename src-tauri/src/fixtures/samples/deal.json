@@ -1,0 +1,360 @@
+{
+	"schemaVersion": 1,
+	"operations": [
+		{
+			"op": "create_subject",
+			"tempId": "s",
+			"title": "Deal Service",
+			"description": "Extraction of the deal logic from the RTB core"
+		},
+		{ "op": "create_zone", "tempId": "z_arch", "subjectRef": "s", "title": "Architecture" },
+		{ "op": "create_zone", "tempId": "z_mig", "subjectRef": "s", "title": "Migration strategy" },
+		{ "op": "create_zone", "tempId": "z_own", "subjectRef": "s", "title": "Team ownership" },
+		{ "op": "create_zone", "tempId": "z_qa", "subjectRef": "s", "title": "Quality and testing" },
+		{ "op": "create_zone", "tempId": "z_risk", "subjectRef": "s", "title": "Risks" },
+		{ "op": "create_zone", "tempId": "z_epic", "subjectRef": "s", "title": "Epic planning" },
+
+		{
+			"op": "create_card",
+			"tempId": "c_owner",
+			"zoneRef": "z_own",
+			"type": "decision",
+			"title": "Curation owns the Deal Service",
+			"summary": "The Curation team owns and builds the new Deal Service.",
+			"epistemicStatus": "agreed",
+			"evidence": [{ "quote": "The Curation team owns and builds the new Deal Service." }]
+		},
+		{
+			"op": "create_card",
+			"tempId": "c_corereview",
+			"zoneRef": "z_own",
+			"type": "fact",
+			"title": "RTB core team reviews core changes",
+			"summary": "Changes that touch the remaining RTB core are reviewed by the RTB core team.",
+			"epistemicStatus": "reported",
+			"evidence": [{ "quote": "The RTB core team reviews changes that touch the remaining core." }]
+		},
+
+		{
+			"op": "create_card",
+			"tempId": "c_domain",
+			"zoneRef": "z_arch",
+			"type": "decision",
+			"title": "Domain list stays in RTB core initially",
+			"summary": "For the first step, the domain list is kept inside the RTB core.",
+			"payload": { "scope": "First extraction step" },
+			"epistemicStatus": "agreed",
+			"evidence": [
+				{ "quote": "The domain list will be kept inside the RTB core for the first step." }
+			]
+		},
+		{
+			"op": "create_card",
+			"tempId": "c_tx",
+			"zoneRef": "z_arch",
+			"type": "decision",
+			"title": "Core deal updates are transactional",
+			"summary": "Core deal data updates stay inside one transaction; other updates go through asynchronous Pub/Sub.",
+			"epistemicStatus": "agreed",
+			"evidence": [
+				{ "quote": "Core deal data updates must stay inside one transaction." },
+				{
+					"quote": "Other updates can happen outside the transaction through asynchronous Pub/Sub messages."
+				}
+			]
+		},
+		{
+			"op": "create_card",
+			"tempId": "c_search",
+			"zoneRef": "z_arch",
+			"type": "action",
+			"title": "Verify search index API needs",
+			"summary": "Check whether the search index needs API updates.",
+			"payload": { "owner": "Tech lead", "actionStatus": "open" },
+			"epistemicStatus": "reported",
+			"evidence": [
+				{ "quote": "The tech lead will verify whether the search index needs API updates." }
+			]
+		},
+		{
+			"op": "create_card",
+			"tempId": "c_insertion",
+			"zoneRef": "z_arch",
+			"type": "question",
+			"title": "Insertion service dependencies?",
+			"summary": "Open: which services depend on the insertion service.",
+			"epistemicStatus": "unresolved",
+			"evidence": [{ "quote": "Open question: which services depend on the insertion service?" }]
+		},
+		{
+			"op": "create_card",
+			"tempId": "c_arch",
+			"zoneRef": "z_arch",
+			"type": "mechanism",
+			"title": "Request routing and update boundary",
+			"summary": "The gateway splits traffic between the RTB core and the Deal Service; a deal update keeps core data in one transaction and sends the rest asynchronously.",
+			"payload": {
+				"diagram": {
+					"kind": "flow",
+					"nodes": [
+						{ "id": "gw", "label": "API gateway" },
+						{ "id": "core", "label": "RTB core" },
+						{ "id": "deal", "label": "Deal Service", "tone": "accent" },
+						{ "id": "domain", "label": "Domain list", "cardRef": "c_domain" },
+						{ "id": "update", "label": "Deal update", "cardRef": "c_tx" },
+						{ "id": "txn", "label": "Core data: inside transaction" },
+						{ "id": "async", "label": "Other updates: async Pub/Sub" },
+						{ "id": "search", "label": "Search index", "cardRef": "c_search", "inferred": true }
+					],
+					"edges": [
+						{ "from": "gw", "to": "core", "label": "other requests" },
+						{ "from": "gw", "to": "deal", "label": "deal requests" },
+						{ "from": "core", "to": "domain" },
+						{ "from": "deal", "to": "update" },
+						{ "from": "update", "to": "txn" },
+						{ "from": "update", "to": "async" },
+						{ "from": "deal", "to": "search", "label": "to verify", "inferred": true }
+					]
+				}
+			},
+			"epistemicStatus": "reported",
+			"evidence": [
+				{
+					"quote": "The API gateway routes deal requests to the Deal Service and other requests to the RTB core."
+				},
+				{ "quote": "The domain list will be kept inside the RTB core for the first step." },
+				{ "quote": "Core deal data updates must stay inside one transaction." },
+				{
+					"quote": "Other updates can happen outside the transaction through asynchronous Pub/Sub messages."
+				}
+			]
+		},
+
+		{
+			"op": "create_card",
+			"tempId": "c_incr",
+			"zoneRef": "z_mig",
+			"type": "decision",
+			"title": "Incremental migration",
+			"summary": "Migrate one endpoint family at a time; each step is deployed separately and can be rolled back.",
+			"epistemicStatus": "agreed",
+			"evidence": [
+				{ "quote": "The migration will be incremental, one endpoint family at a time." },
+				{ "quote": "Each step is deployed separately and can be rolled back." }
+			]
+		},
+		{
+			"op": "create_card",
+			"tempId": "c_switch",
+			"zoneRef": "z_mig",
+			"type": "fact",
+			"title": "Temporary gateway rule and manual testing",
+			"summary": "Each endpoint family switches over behind a temporary gateway rule, checked by manual testing.",
+			"epistemicStatus": "reported",
+			"evidence": [
+				{
+					"quote": "A temporary gateway rule and manual testing cover the switch of each endpoint family."
+				}
+			]
+		},
+		{
+			"op": "create_card",
+			"tempId": "c_nodup",
+			"zoneRef": "z_mig",
+			"type": "decision",
+			"title": "Avoid building features twice",
+			"summary": "During the migration, avoid developing the same feature twice whenever possible.",
+			"epistemicStatus": "agreed",
+			"evidence": [
+				{
+					"quote": "Avoid developing the same feature twice during the migration whenever possible."
+				}
+			]
+		},
+		{
+			"op": "create_card",
+			"tempId": "c_plan",
+			"zoneRef": "z_mig",
+			"type": "mechanism",
+			"title": "Extraction plan",
+			"summary": "What stays in the RTB core, what moves to the Deal Service, and how the move is made safe. Conceptual, not a verified topology.",
+			"payload": {
+				"diagram": {
+					"kind": "hierarchy",
+					"nodes": [
+						{ "id": "rtb", "label": "RTB core today" },
+						{ "id": "rest", "label": "Remaining RTB core" },
+						{ "id": "deal", "label": "New Deal Service", "tone": "accent" },
+						{ "id": "domain", "label": "Domain list retained", "cardRef": "c_domain" },
+						{ "id": "owner", "label": "Built and owned by Curation", "cardRef": "c_owner" },
+						{ "id": "incr", "label": "Incremental migration", "cardRef": "c_incr" },
+						{ "id": "e2e", "label": "Existing E2E tests kept", "cardRef": "c_e2e" }
+					],
+					"edges": [
+						{ "from": "rtb", "to": "rest" },
+						{ "from": "rtb", "to": "deal" },
+						{ "from": "rest", "to": "domain" },
+						{ "from": "deal", "to": "owner" },
+						{ "from": "deal", "to": "incr" },
+						{ "from": "incr", "to": "e2e" }
+					]
+				}
+			},
+			"epistemicStatus": "reported",
+			"evidence": [
+				{ "quote": "The deal logic will be extracted from the RTB core into a new Deal Service." },
+				{ "quote": "The domain list will be kept inside the RTB core for the first step." },
+				{ "quote": "The Curation team owns and builds the new Deal Service." },
+				{ "quote": "The migration will be incremental, one endpoint family at a time." }
+			]
+		},
+
+		{
+			"op": "create_card",
+			"tempId": "c_e2e",
+			"zoneRef": "z_qa",
+			"type": "decision",
+			"title": "Keep the web API end-to-end tests",
+			"summary": "The existing web API end-to-end tests stay in place during the migration.",
+			"payload": { "rationale": "They act as a safety belt while endpoints move." },
+			"epistemicStatus": "agreed",
+			"evidence": [
+				{
+					"quote": "The existing web API end-to-end tests are kept as a safety belt during the migration."
+				}
+			]
+		},
+		{
+			"op": "create_card",
+			"tempId": "c_newtests",
+			"zoneRef": "z_qa",
+			"type": "decision",
+			"title": "Unit and contract tests for new code",
+			"summary": "New Deal Service code gets its own unit and contract tests.",
+			"epistemicStatus": "agreed",
+			"evidence": [{ "quote": "New Deal Service code gets its own unit and contract tests." }]
+		},
+		{
+			"op": "add_relation",
+			"fromRef": "c_e2e",
+			"toRef": "c_incr",
+			"kind": "related_to",
+			"inferred": true,
+			"rationale": "The tests guard each incremental step."
+		},
+
+		{
+			"op": "create_card",
+			"tempId": "c_riskdup",
+			"zoneRef": "z_risk",
+			"type": "risk",
+			"title": "Duplicate implementation of Q1 features",
+			"summary": "Q1 features could be built twice: once in the RTB core and once in the Deal Service.",
+			"payload": {
+				"impact": "Wasted effort and diverging behaviour.",
+				"mitigation": "Avoid developing the same feature twice whenever possible."
+			},
+			"epistemicStatus": "reported",
+			"evidence": [
+				{
+					"quote": "Q1 features could be implemented twice, once in the RTB core and once in the Deal Service."
+				},
+				{
+					"quote": "Avoid developing the same feature twice during the migration whenever possible."
+				}
+			]
+		},
+		{
+			"op": "create_card",
+			"tempId": "c_riskpar",
+			"zoneRef": "z_risk",
+			"type": "risk",
+			"title": "Parallel codebases",
+			"summary": "Two codebases will run in parallel for several months.",
+			"epistemicStatus": "reported",
+			"evidence": [{ "quote": "Two codebases will run in parallel for several months." }]
+		},
+		{
+			"op": "create_card",
+			"tempId": "c_riskdeps",
+			"zoneRef": "z_risk",
+			"type": "risk",
+			"title": "Dependency alignment between teams",
+			"summary": "Dependencies between teams must stay aligned during the extraction.",
+			"epistemicStatus": "reported",
+			"evidence": [
+				{ "quote": "Dependencies between teams must stay aligned during the extraction." }
+			]
+		},
+		{
+			"op": "add_relation",
+			"fromRef": "c_nodup",
+			"toRef": "c_riskdup",
+			"kind": "explains",
+			"inferred": false,
+			"rationale": "Mitigation for the duplication risk."
+		},
+
+		{
+			"op": "create_card",
+			"tempId": "c_refine",
+			"zoneRef": "z_epic",
+			"type": "action",
+			"title": "Refine the migration plan",
+			"summary": "Refine the migration plan before sizing anything.",
+			"epistemicStatus": "reported",
+			"evidence": [{ "quote": "Refine the migration plan before sizing." }]
+		},
+		{
+			"op": "create_card",
+			"tempId": "c_size",
+			"zoneRef": "z_epic",
+			"type": "action",
+			"title": "Size the epic tasks",
+			"summary": "Size the epic tasks once the plan is refined.",
+			"epistemicStatus": "reported",
+			"evidence": [{ "quote": "Size the epic tasks once the plan is refined." }]
+		},
+		{
+			"op": "create_card",
+			"tempId": "c_assign",
+			"zoneRef": "z_epic",
+			"type": "action",
+			"title": "Assign task ownership",
+			"summary": "Assign task ownership inside the Curation team.",
+			"epistemicStatus": "reported",
+			"evidence": [{ "quote": "Assign task ownership inside the Curation team." }]
+		},
+		{
+			"op": "create_card",
+			"tempId": "c_estimate",
+			"zoneRef": "z_epic",
+			"type": "fact",
+			"title": "Preliminary extraction estimate",
+			"summary": "About two quarters for the extraction. A preliminary estimate, not a commitment.",
+			"payload": { "value": "2", "unit": "quarters" },
+			"epistemicStatus": "proposed",
+			"evidence": [
+				{
+					"quote": "The current estimate for the extraction is two quarters. This is a preliminary estimate, not a commitment."
+				}
+			]
+		},
+		{
+			"op": "add_relation",
+			"fromRef": "c_size",
+			"toRef": "c_refine",
+			"kind": "depends_on",
+			"inferred": false,
+			"rationale": "Sizing waits for the refined plan."
+		},
+		{
+			"op": "add_relation",
+			"fromRef": "c_assign",
+			"toRef": "c_owner",
+			"kind": "related_to",
+			"inferred": true
+		},
+		{ "op": "set_subject_overview", "subjectRef": "s", "cardRef": "c_plan" }
+	]
+}

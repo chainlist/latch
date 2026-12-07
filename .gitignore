@@ -1,0 +1,14 @@
+node_modules/
+.svelte-kit/
+build/
+dist/
+*.local
+*.log
+.DS_Store
+
+# Rust build output and files Tauri regenerates
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# Personal Claude Code settings
+.claude/settings.local.json

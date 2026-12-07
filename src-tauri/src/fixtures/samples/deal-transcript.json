@@ -1,0 +1,76 @@
+{
+	"schemaVersion": 1,
+	"operations": [
+		{
+			"op": "create_card",
+			"tempId": "c_owner",
+			"zoneRef": "{{zone:Deal Service/Team ownership}}",
+			"type": "decision",
+			"title": "Curation owns the Deal Service",
+			"summary": "The Curation team owns and builds the new Deal Service.",
+			"epistemicStatus": "agreed",
+			"evidence": [
+				{
+					"quote": "The Curation team owns and builds the new Deal Service.",
+					"timestampLabel": "00:03:10",
+					"locatorUrl": "https://meet.example.com/t/deal-review-2?t=190"
+				}
+			]
+		},
+		{
+			"op": "add_evidence",
+			"cardRef": "{{card:Domain list stays in RTB core initially}}",
+			"evidence": [
+				{
+					"quote": "The domain list will be kept inside the RTB core for the first step.",
+					"timestampLabel": "00:09:02",
+					"locatorUrl": "https://meet.example.com/t/deal-review-2?t=542"
+				}
+			]
+		},
+		{
+			"op": "add_evidence",
+			"cardRef": "{{card:Core deal updates are transactional}}",
+			"evidence": [
+				{
+					"quote": "Core deal data updates must stay inside one transaction.",
+					"timestampLabel": "00:12:31",
+					"locatorUrl": "https://meet.example.com/t/deal-review-2?t=751"
+				}
+			]
+		},
+		{
+			"op": "add_evidence",
+			"cardRef": "{{card:Incremental migration}}",
+			"evidence": [
+				{
+					"quote": "The migration will be incremental, one endpoint family at a time.",
+					"timestampLabel": "00:19:40",
+					"locatorUrl": "https://meet.example.com/t/deal-review-2?t=1180"
+				}
+			]
+		},
+		{
+			"op": "add_evidence",
+			"cardRef": "{{card:Keep the web API end-to-end tests}}",
+			"evidence": [
+				{
+					"quote": "The existing web API end-to-end tests are kept as a safety belt during the migration.",
+					"timestampLabel": "00:26:44",
+					"locatorUrl": "https://meet.example.com/t/deal-review-2?t=1604"
+				}
+			]
+		},
+		{
+			"op": "add_evidence",
+			"cardRef": "{{card:Preliminary extraction estimate}}",
+			"evidence": [
+				{
+					"quote": "The current estimate for the extraction is two quarters. This is a preliminary estimate, not a commitment.",
+					"timestampLabel": "00:38:20",
+					"locatorUrl": "https://meet.example.com/t/deal-review-2?t=2300"
+				}
+			]
+		}
+	]
+}

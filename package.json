@@ -1,0 +1,47 @@
+{
+	"name": "vestige",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"description": "Vestige: a local-first spatial knowledge map",
+	"packageManager": "pnpm@12.4.1",
+	"engines": {
+		"node": ">=22.17"
+	},
+	"imports": {
+		"#lib/*": "./src/lib/*"
+	},
+	"scripts": {
+		"dev": "vite dev",
+		"build": "vite build",
+		"preview": "vite preview",
+		"prepare": "svelte-kit sync || echo ''",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"test:rust": "cargo test --manifest-path src-tauri/Cargo.toml",
+		"lint": "prettier --check .",
+		"format": "prettier --write .",
+		"tauri": "tauri"
+	},
+	"dependencies": {
+		"@fontsource-variable/inter": "^5.3.1",
+		"@lucide/svelte": "^1.88.0",
+		"@tauri-apps/api": "^2.13.0",
+		"@tauri-apps/plugin-opener": "^2.7.3"
+	},
+	"devDependencies": {
+		"@sveltejs/adapter-static": "^4.0.1",
+		"@sveltejs/kit": "^3.5.0",
+		"@sveltejs/vite-plugin-svelte": "^7.3.3",
+		"@tauri-apps/cli": "^2.13.0",
+		"prettier": "^3.10.2",
+		"prettier-plugin-svelte": "^4.2.0",
+		"svelte": "^5.60.2",
+		"svelte-check": "^4.7.9",
+		"typescript": "^6.0.3",
+		"vite": "^8.4.1",
+		"vitest": "^5.1.2"
+	}
+}

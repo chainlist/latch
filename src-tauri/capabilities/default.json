@@ -1,0 +1,13 @@
+{
+	"$schema": "../gen/schemas/desktop-schema.json",
+	"identifier": "default",
+	"description": "The main Vestige window: core APIs and opening a source link in the default browser on user action. No file system or shell access: every read and write goes through Vestige's own typed commands.",
+	"windows": ["main"],
+	"permissions": [
+		"core:default",
+		{
+			"identifier": "opener:allow-open-url",
+			"allow": [{ "url": "https://*" }, { "url": "http://*" }]
+		}
+	]
+}

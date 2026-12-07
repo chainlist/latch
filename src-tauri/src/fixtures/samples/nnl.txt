@@ -1,0 +1,39 @@
+Synthetic sample capture for Vestige. Not a real meeting.
+Now / Next / Later planning framework, December 3.
+
+Planning horizons
+- Now holds epics in delivery this quarter, Next holds epics planned for the following quarter, and Later holds ideas that are not planned yet.
+- Only Now and Next epics have a committed scope.
+
+Epic lifecycle
+- An epic moves from Later to Next once it has a problem statement and a rough size.
+- An ETA is only committed when an epic moves from Next to Now.
+- Before that, any estimate is preliminary and is not a commitment.
+- An epic in Now is closed when its goals are delivered or explicitly dropped.
+
+Roles
+- The product manager owns the problem statement and the priority of each epic.
+- The engineering manager names the Tech Owner of each epic.
+- The Tech Owner is accountable for the technical plan and the delivery follow-up.
+
+Cross-team dependencies
+- Dependencies are declared on the epic before it moves to Now.
+- Large cross-team dependencies are synchronized in a dedicated monthly dependency review.
+- The Deal Service extraction was mentioned as an example of a large dependency between teams.
+
+Delivery and capacity
+- Teams aim to deliver 80% of the epics committed in Now each quarter.
+- About 20% of capacity is kept for run activities and support.
+
+Jira and APM tooling
+- Each epic carries a Now, Next or Later label in Jira.
+- Delivery metrics are reported from Jira to the APM dashboard every month.
+
+Initiatives
+- Initiatives group epics that serve the same business objective.
+- An initiative can span several quarters and several teams.
+
+Pilot launch
+- The framework starts as a pilot with two teams in January.
+- The pilot will be reviewed after one quarter before a wider rollout.
+- Which teams join the pilot is not decided yet.

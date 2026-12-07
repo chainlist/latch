@@ -1,0 +1,32 @@
+Synthetic sample capture for Vestige. Not a real meeting.
+PrimeNG & Design System follow-up, December 1.
+
+UI components
+- Input fields, dropdowns and buttons share a 33px height in the compact density.
+- The button component exposes primary, secondary and text variants only.
+- Custom components wrap PrimeNG components instead of forking them.
+
+Pendo integration
+- Pendo guides do not load in production because the Content Security Policy blocks the Pendo script and API domains.
+- The fix is to add the Pendo domains to the script-src and connect-src directives of the production CSP.
+- Action: the platform team will update the production CSP.
+
+Design guidelines
+- Hyperlinks: the design team favours blue hyperlinks for better recognition.
+- Several developers prefer black hyperlinks with an underline to match the current product.
+- Decisions: the final hyperlink color rule is postponed to the next design review.
+- Spacing uses a 4px base grid.
+
+Production migration
+- The migration to the new design system happens page by page, starting with the settings pages.
+- Pages already migrated must not mix old and new components.
+
+Contribution workflow
+- Any team can propose a new component through a design system request.
+- A request needs a Figma design and a usage example before review.
+- The design system team reviews requests every two weeks.
+
+Code Connect and Sandbox
+- Code Connect maps Figma components to their code snippets.
+- The Sandbox lets developers try components in isolation before using them.
+- Open question: should the Sandbox be published for other departments?

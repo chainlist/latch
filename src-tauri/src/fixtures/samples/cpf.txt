@@ -1,0 +1,35 @@
+Synthetic sample capture for Vestige. Not a real meeting.
+CPF Fullstack: expertise review calibration, November 19.
+
+Summary
+The CPF Fullstack group met to calibrate the yearly expertise review before results are shared.
+
+Calibration
+- Calibration compares assessments across teams so that the same level means the same thing everywhere.
+- Scores were reviewed with strict scoring: a criterion only counts when there is a concrete example.
+- Strict scoring was accepted because every team applied it the same way, so relative positions stay fair.
+- The highest score observed in the session was not shared; one engineer scored 186.
+
+Career framework
+- The maximum possible expertise score is 215.
+- The framework has five levels, from Junior to Principal, each with a score threshold.
+- Thresholds are not changed during a review campaign.
+
+Engineer assessments
+- Each engineer completes a self-assessment first.
+- Managers submit the final assessments through the career-path tool.
+- An assessment without examples is sent back to the manager.
+
+Review campaign
+- The campaign closes on December 12.
+- Promotion proposals are discussed only after calibration is complete.
+- Proposal: run a mid-year checkpoint next year. No decision was taken.
+
+FinOps
+- FinOps skills are now part of the expertise grid for fullstack engineers.
+- Cloud cost awareness is assessed with the same evidence rule as other criteria.
+
+Career-path tool
+- The career-path tool stores assessments and computes scores automatically.
+- Action: the HR partner will export the calibrated scores once the campaign closes.
+- Open question: should engineers see their detailed criterion scores in the tool?

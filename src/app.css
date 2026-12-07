@@ -1,0 +1,255 @@
+/*
+ * Design tokens and base styles. Components use these variables only:
+ * no raw colors or sizes elsewhere, so the look changes in one place.
+ *
+ * Subject colors identify subjects, never urgency (spec 5.1). An element
+ * inside a subject sets data-color="<colorKey>" and reads --subject-*.
+ */
+
+:root {
+	--font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+	--bg: #f7f7f5;
+	--surface: #ffffff;
+	--surface-muted: #f1f1ee;
+	--ink: #1d1d1f;
+	--ink-soft: #4a4a50;
+	--ink-faint: #7a7a82;
+	--line: #e3e3de;
+	--line-strong: #cfcfc8;
+	--focus: #3b6fd8;
+	--accent: #1d1d1f;
+	--accent-ink: #ffffff;
+
+	/* Epistemic states: quiet, always paired with a word. */
+	--state-agreed: #1f8a5b;
+	--state-reported: #5d6470;
+	--state-proposed: #3b6fd8;
+	--state-unresolved: #b7791f;
+	--state-disputed: #c2410c;
+
+	--danger: #b42318;
+	--danger-soft: #fdecea;
+
+	--radius-sm: 6px;
+	--radius: 10px;
+	--radius-lg: 16px;
+	--shadow: 0 1px 2px rgb(0 0 0 / 5%), 0 1px 1px rgb(0 0 0 / 3%);
+	--shadow-raised: 0 12px 32px rgb(20 20 30 / 14%), 0 2px 6px rgb(20 20 30 / 8%);
+
+	--space-1: 4px;
+	--space-2: 8px;
+	--space-3: 12px;
+	--space-4: 16px;
+	--space-5: 24px;
+	--space-6: 32px;
+	--space-7: 48px;
+
+	--text-xs: 12px;
+	--text-sm: 13px;
+	--text-md: 14px;
+	--text-lg: 16px;
+	--text-xl: 20px;
+	--text-2xl: 26px;
+
+	--topbar-height: 56px;
+	--panel-width: min(480px, 92vw);
+	--content-width: 1240px;
+
+	/* Neutral default for anything outside a subject. */
+	--subject-fill: var(--surface-muted);
+	--subject-stroke: var(--line-strong);
+	--subject-ink: var(--ink);
+}
+
+[data-color='violet'] {
+	--subject-fill: #ede5fa;
+	--subject-stroke: #9975cc;
+	--subject-ink: #252130;
+}
+[data-color='blue'] {
+	--subject-fill: #e3effc;
+	--subject-stroke: #5795dc;
+	--subject-ink: #182b42;
+}
+[data-color='amber'] {
+	--subject-fill: #fff0d9;
+	--subject-stroke: #d99a43;
+	--subject-ink: #412e18;
+}
+[data-color='green'] {
+	--subject-fill: #e1f4ec;
+	--subject-stroke: #28a77c;
+	--subject-ink: #14362a;
+}
+[data-color='rose'] {
+	--subject-fill: #fce7ee;
+	--subject-stroke: #d6668b;
+	--subject-ink: #3d1a26;
+}
+[data-color='teal'] {
+	--subject-fill: #dff3f3;
+	--subject-stroke: #2a9d9d;
+	--subject-ink: #123535;
+}
+[data-color='indigo'] {
+	--subject-fill: #e7e9fb;
+	--subject-stroke: #5c6bd6;
+	--subject-ink: #1c2047;
+}
+[data-color='orange'] {
+	--subject-fill: #ffeadd;
+	--subject-stroke: #e07b45;
+	--subject-ink: #422314;
+}
+
+[data-color] {
+	/* Lighter and stronger steps derived from the three base colors. */
+	--subject-soft: color-mix(in srgb, var(--subject-fill) 55%, white);
+	--subject-line: color-mix(in srgb, var(--subject-stroke) 45%, var(--subject-fill));
+	--subject-title: color-mix(in srgb, var(--subject-stroke) 60%, var(--subject-ink));
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	height: 100%;
+}
+
+body {
+	font-family: var(--font-sans);
+	font-size: var(--text-md);
+	line-height: 1.45;
+	color: var(--ink);
+	background: var(--bg);
+	-webkit-font-smoothing: antialiased;
+	font-feature-settings: 'cv11', 'ss01';
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+	margin: 0;
+}
+
+h1 {
+	font-size: var(--text-2xl);
+	font-weight: 650;
+	letter-spacing: -0.015em;
+	line-height: 1.2;
+}
+
+h2 {
+	font-size: var(--text-xl);
+	font-weight: 640;
+	letter-spacing: -0.01em;
+	line-height: 1.25;
+}
+
+h3 {
+	font-size: var(--text-lg);
+	font-weight: 620;
+	line-height: 1.3;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+	font: inherit;
+	color: inherit;
+}
+
+button {
+	cursor: pointer;
+}
+
+:focus-visible {
+	outline: 2px solid var(--focus);
+	outline-offset: 2px;
+	border-radius: var(--radius-sm);
+}
+
+::selection {
+	background: color-mix(in srgb, var(--focus) 22%, transparent);
+}
+
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* Muted secondary text used across views. */
+.meta {
+	font-size: var(--text-xs);
+	color: var(--ink-faint);
+}
+
+/*
+ * Semantic zoom: the root crossfades with a slight scale, inwards when
+ * going deeper and outwards when going back up (set by the layout).
+ */
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 220ms;
+	animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+:root[data-zoom='in']::view-transition-old(root) {
+	animation-name: zoom-out-of-view;
+}
+:root[data-zoom='in']::view-transition-new(root) {
+	animation-name: zoom-into-view;
+}
+:root[data-zoom='out']::view-transition-old(root) {
+	animation-name: zoom-into-view;
+	animation-direction: reverse;
+}
+:root[data-zoom='out']::view-transition-new(root) {
+	animation-name: zoom-out-of-view;
+	animation-direction: reverse;
+}
+
+::view-transition-group(*) {
+	animation-duration: 260ms;
+	animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@keyframes zoom-into-view {
+	from {
+		opacity: 0;
+		transform: scale(0.97);
+	}
+}
+
+@keyframes zoom-out-of-view {
+	to {
+		opacity: 0;
+		transform: scale(1.03);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	::view-transition-group(*),
+	::view-transition-old(*),
+	::view-transition-new(*) {
+		animation: none !important;
+	}
+}
